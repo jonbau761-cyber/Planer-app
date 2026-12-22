@@ -1,1 +1,34 @@
 # Planer-app
+
+Persönlicher Planer als Android-App: Heute, Woche, Sport (Calisthenics), Ziele, Jahr. Alle Einträge bleiben auf dem Handy.
+
+## App installieren
+
+`download/mein-planer.apk` auf dem Handy öffnen. Danach holt sich die App neue Versionen beim Öffnen selbst.
+
+## Was wo liegt
+
+| Ordner | Inhalt |
+|---|---|
+| `planer/index.html` | der ganze Planer: Aussehen und Funktionen |
+| `planer-app/` | die Android-Hülle und das Bau-Skript |
+| `update/planer.upd` | die aktuelle Fassung, die sich die App holt |
+| `download/` | die App-Datei zum Installieren |
+| `tests/` | Prüfungen für Seite und App |
+
+## Etwas ändern
+
+1. `planer/index.html` bearbeiten.
+2. `SCHLUESSEL=/pfad/schluessel.jks ./planer-app/bauen.sh`
+3. `./tests/laufen.sh`
+4. Alles nach `main` hochladen. Die App sieht die neue Fassung beim nächsten Öffnen, spätestens nach etwa fünf Minuten.
+
+Nur wenn sich `planer-app/src`, `res` oder `AndroidManifest.xml` ändern, muss die App-Datei einmal neu installiert werden. Dann `versionCode` erhöhen. Braucht die Seite diese Änderung zwingend, auch `MINDESTENS` in `bauen.sh`.
+
+## Sicherheit
+
+Die App nimmt nur Fassungen an, die mit dem Schlüssel der App unterschrieben und neuer als die laufende sind. Startet eine neue Fassung dreimal nicht, gilt wieder die eingebaute.
+
+**Der Schlüssel (`schluessel.jks`) gehört nie in dieses Repository.** Ohne ihn lassen sich keine Updates mehr ausliefern.
+
+Schriften: Figtree und Gabarito, SIL Open Font License (siehe `planer-app/fonts`).

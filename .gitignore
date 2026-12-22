@@ -1,0 +1,6 @@
+# Der Schlüssel darf nie ins Repository
+*.jks
+*.p12
+*.pem
+*.key
+/bau/
