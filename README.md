@@ -11,6 +11,7 @@ Persönlicher Planer als Android-App: Heute, Woche, Sport (Calisthenics), Ziele,
 | Ordner | Inhalt |
 |---|---|
 | `planer/index.html` | der ganze Planer: Aussehen und Funktionen |
+| `planer/steine.py` | erzeugt die Bilder der Gesteine und schreibt sie in `index.html` |
 | `planer-app/` | die Android-Hülle und das Bau-Skript |
 | `update/planer.upd` | die aktuelle Fassung, die sich die App holt |
 | `download/` | die App-Datei zum Installieren |
@@ -31,4 +32,8 @@ Die App nimmt nur Fassungen an, die mit dem Schlüssel der App unterschrieben un
 
 **Der Schlüssel (`schluessel.jks`) gehört nie in dieses Repository.** Ohne ihn lassen sich keine Updates mehr ausliefern.
 
-Schriften: Figtree und Gabarito, SIL Open Font License (siehe `planer-app/fonts`).
+## Aussehen
+
+Gesteine stehen in `planer/steine.py`, eine Funktion je Stein. Nach einer Änderung `python3 planer/steine.py` ausführen (braucht numpy und Pillow). Rissmaterialien und Rissformen stehen in `index.html` bei `RISS` und `FORM_R`. Die Risse selbst werden beim Öffnen gezeichnet.
+
+Schriften: Figtree und Cinzel, SIL Open Font License (siehe `planer-app/fonts`).

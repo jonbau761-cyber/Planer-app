@@ -1,16 +1,18 @@
 """Macht aus ../planer/index.html die Fassung für die App. Bricht ab, wenn eine Stelle nicht genau einmal vorkommt."""
-import re,sys
+import base64,os,re,sys
 s=open(sys.argv[1],encoding='utf8').read()
 def r(a,b):
     global s
     assert s.count(a)==1,(s.count(a),a[:80]); s=s.replace(a,b)
+# Cinzel steckt in der Seite selbst: Ein Update liefert nur diese eine Datei, ältere App-Dateien kennen die Schrift nicht.
+cinzel=base64.b64encode(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'fonts/cinzel.woff2'),'rb').read()).decode()
 s,n=re.subn(r'<link rel="stylesheet" href="https://fonts[^>]*>\n','',s); assert n==1
-r('<style>\n','<style>\n@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:block}\n@font-face{font-family:Gabarito;src:url(gabarito.woff2) format("woff2");font-weight:400 900;font-display:block}\n*{-webkit-tap-highlight-color:transparent}\n@media(max-width:759px){body:has(input:not([type=range],[type=color],[type=file]):focus,textarea:focus) nav{display:none}}\n')
+r('<style>\n','<style>\n@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:block}\n@font-face{font-family:Cinzel;src:url(data:font/woff2;base64,'+cinzel+') format("woff2");font-weight:600;font-display:block}\n*{-webkit-tap-highlight-color:transparent}\n@media(max-width:759px){body:has(input:not([type=range],[type=color],[type=file]):focus,textarea:focus) nav{display:none}}\n')
 r("<script>\n{\n","<script>\nif(!CSS.supports('color','color-mix(in srgb,red,blue)'))document.body.innerHTML='<p style=\"font:18px sans-serif;padding:60px 24px\">Bitte aktualisiere im Play Store „Android System WebView“ und „Chrome“. Danach startet dein Planer.</p>';\n{\nconst APP=window.PlanerApp,STAND="+str(int(sys.argv[3]))+";\n")
 r("try{localStorage.setItem(LS,JSON.stringify([...base]))}catch{setStat('Dieser Browser lässt kein Speichern zu. Lade unter „Ich“ eine Sicherung herunter.')}","if(!APP.schreiben(JSON.stringify([...base])))setStat('Speichern hat nicht geklappt. Ist der Handyspeicher voll?');")
 r("try{JSON.parse(localStorage.getItem(LS)||'[]').forEach(([k,v])=>base.set(k,v))}catch{}base.forEach","for(const alt of[false,true]){try{JSON.parse(APP.lesen(alt)||'[]').forEach(([k,v])=>base.set(k,v));break}catch{base.clear()}}base.forEach")
 r("setTimeout(()=>flush(id),450)","setTimeout(()=>flush(id),120)")
-r("st.setProperty('--on-acc',`var(--o-${a})`)}","st.setProperty('--on-acc',`var(--o-${a})`);const bars=[t[1],innerWidth<760?t[2]:t[1],true];if(bars.join()!==barsOld)APP.leisten(...bars),barsOld=bars.join()}")
+r("st.setProperty('--on-acc',`var(--o-${a})`);\n","st.setProperty('--on-acc',`var(--o-${a})`);const bars=[G.bg,innerWidth<760?G.card:G.bg,G.d];if(bars.join()!==barsOld)APP.leisten(...bars),barsOld=bars.join();\n")
 r("function paint(){","let barsOld='';function paint(){")
 r("const copy=(t,m)=>navigator.clipboard.writeText(t).then(()=>toast(m),()=>toast('Kopieren hat nicht geklappt. Markiere den Text von Hand.'));","const copy=(t,m)=>{APP.kopieren(t);toast(m)};")
 r("if(dl)try{await dl.save({filename:f,data:backup()})}catch{}else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([backup()],{type:'application/json'}));a.download=f;a.click()}","APP.sichern(f,backup())")
