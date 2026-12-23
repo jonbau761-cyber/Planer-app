@@ -50,7 +50,30 @@ public class SchirmTest {
     JSONObject o = Nutzung.bericht(c, 9), t = o.getJSONObject("tage"); assertTrue(o.getBoolean("ok"));
     assertEquals("30 nach Mitternacht + 40 + 10", 80, t.getInt("2026-12-23")); assertEquals("101 + 20 vor Mitternacht", 121, t.getInt("2026-12-22")); assertEquals(105, t.getInt("2026-12-18")); assertFalse("angeschnittener Tag fehlt", t.has("2026-12-17"));
     assertEquals("[[\"foto\",40],[\"nacht\",30],[\"post\",10]]", o.getJSONArray("apps").toString());
+    JSONObject je = o.getJSONObject("je"); assertEquals("je Tag dieselben Tage", new TreeSet<>(tasten(t)), new TreeSet<>(tasten(je)));
+    assertEquals("[[\"foto\",101],[\"nacht\",20]]", je.getJSONArray("2026-12-22").toString()); assertEquals(o.getJSONArray("apps").toString(), je.getJSONArray("2026-12-23").toString());
     assertEquals("[\"2026-12-22\",\"2026-12-23\"]", new JSONArray(new TreeSet<>(tasten(Nutzung.bericht(c, 2).getJSONObject("tage")))).toString()); assertEquals(80, Nutzung.heute(c));
+  }
+  @Test public void appsJeTag() throws Exception {
+    darf(true); app("de.alt", -3000, -2999); app("de.post", 10, 15); app("com.post", 20, 27); app("de.kurz", 30, 30.3); for (int i = 0; i < 20; i++) app("x.a" + (char) ('a' + i), 40 + i * 30, 42 + i * 30 + i * .5);
+    JSONArray a = Nutzung.bericht(c, 2).getJSONObject("je").getJSONArray("2026-12-23"); assertEquals("höchstens zwölf", 12, a.length()); assertEquals("gleicher Name zusammen", "[\"post\",12]", a.getJSONArray(0).toString()); assertFalse("unter einer halben Minute", a.toString().contains("kurz"));
+    assertEquals(8, Nutzung.bericht(c, 2).getJSONArray("apps").length());
+  }
+
+  void summe(String p, long von, long bis, double min) { shadowOf((UsageStatsManager) c.getSystemService(Context.USAGE_STATS_SERVICE)).addUsageStats(UsageStatsManager.INTERVAL_MONTHLY, ShadowUsageStatsManager.UsageStatsBuilder.newBuilder().setPackageName(p).setFirstTimeStamp(von).setLastTimeStamp(bis).setTotalTimeInForeground((long) (min * M)).build()); }
+  static long am(int mo, int t) { Calendar k = Calendar.getInstance(); k.clear(); k.set(2026, mo - 1, t); return k.getTimeInMillis(); }
+  @Test public void rueckblickAufMonateVerteilt() throws Exception {
+    darf(true); // Androids Monate beginnen irgendwann: 14. August bis 13. September, dann bis 13. Oktober
+    summe("de.film", am(8, 14), am(9, 13), 3000); summe("de.post", am(8, 14), am(9, 13), 600); summe("start.er", am(8, 14), am(9, 13), 900); summe("de.nie", am(8, 14), am(9, 13), 0);
+    summe("de.film", am(9, 13), am(10, 13), 6000);
+    JSONObject o = Nutzung.rueckblick(c), m = o.getJSONObject("monate"); assertTrue(o.getBoolean("ok")); assertEquals("[2026-08, 2026-09, 2026-10]", new TreeSet<>(tasten(m)).toString());
+    monat(m, "2026-08", 14, 31, 18, 2160, "[[\"film\",1800],[\"post\",360]]"); monat(m, "2026-09", 1, 30, 30, 5040, "[[\"film\",4800],[\"post\",240]]"); monat(m, "2026-10", 1, 12, 12, 2400, "[[\"film\",2400]]");
+  }
+  static void monat(JSONObject o, String k, int von, int bis, double t, int m, String a) throws Exception { JSONObject x = o.getJSONObject(k); assertEquals(k, von, x.getInt("von")); assertEquals(k, bis, x.getInt("bis")); assertEquals(k, t, x.getDouble("t"), .01); assertEquals(k, m, x.getInt("m")); assertEquals(k, a, x.getJSONArray("a").toString()); }
+  @Test public void rueckblickOhneUnsinn() throws Exception {
+    darf(false); assertEquals("{\"ok\":false}", Nutzung.rueckblick(c).toString()); darf(true); assertEquals("{\"ok\":true,\"monate\":{}}", Nutzung.rueckblick(c).toString());
+    summe("de.film", am(7, 1), am(7, 2) - 60 * M, 50); summe("de.film", am(8, 1), am(8, 3), 3000); assertEquals("zu kurz und unmöglich lang", 0, Nutzung.rueckblick(c).getJSONObject("monate").length());
+    summe("de.film", am(12, 1), am(12, 31), 2200); JSONObject x = Nutzung.rueckblick(c).getJSONObject("monate").getJSONObject("2026-12"); assertEquals("endet spätestens jetzt", 23, x.getInt("bis")); assertEquals(22.8, x.getDouble("t"), .01); assertEquals(2200, x.getInt("m"));
   }
   static List<String> tasten(JSONObject o) { List<String> l = new ArrayList<>(); for (Iterator<String> i = o.keys(); i.hasNext(); ) l.add(i.next()); return l; }
   @Test public void laufendeAppZaehltMit() { darf(true); e("de.foto", "Haupt", 1170, A); shadowOf((PowerManager) c.getSystemService(Context.POWER_SERVICE)).turnScreenOn(true); assertEquals("19:30 bis jetzt 20:00", 30, Nutzung.heute(c)); }
@@ -83,6 +106,10 @@ public class SchirmTest {
   @Test public void brueckeZaehlt() throws Exception {
     darf(true); app("de.foto", 600, 700); offen(); b.nutzung(9); for (int i = 0; i < 100 && !String.valueOf(shadowOf(p.web).getLastEvaluatedJavascript()).contains("appNutzung"); i++) { ruhe(); Thread.sleep(20); }
     String j = shadowOf(p.web).getLastEvaluatedJavascript(); assertTrue(j, j.startsWith("window.appNutzung&&appNutzung({\"ok\":true") && j.contains("\"2026-12-23\":100") && j.contains("[\"foto\",100]")); assertFalse(p.zaehlt.get());
+  }
+  @Test public void brueckeBlicktZurueck() throws Exception {
+    darf(true); summe("de.film", am(9, 1), am(10, 1), 3000); offen(); b.rueckblick(); for (int i = 0; i < 100 && !String.valueOf(shadowOf(p.web).getLastEvaluatedJavascript()).contains("appRueckblick"); i++) { ruhe(); Thread.sleep(20); }
+    String j = shadowOf(p.web).getLastEvaluatedJavascript(); assertTrue(j, j.startsWith("window.appRueckblick&&appRueckblick({\"ok\":true") && j.contains("\"2026-09\"") && j.contains("[\"film\",3000]"));
   }
   @Test public void einstellungenOeffnen() {
     offen(); b.zugriff(); Intent i = shadowOf(p).getNextStartedActivity(); assertEquals(Settings.ACTION_USAGE_ACCESS_SETTINGS, i.getAction()); assertEquals("package:" + p.getPackageName(), i.getDataString());

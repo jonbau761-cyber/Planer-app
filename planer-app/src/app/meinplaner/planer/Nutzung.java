@@ -2,6 +2,7 @@ package app.meinplaner.planer;
 
 import android.app.AppOpsManager;
 import android.app.usage.UsageEvents;
+import android.app.usage.UsageStats;
 import android.app.usage.UsageStatsManager;
 import android.content.Context;
 import android.content.Intent;
@@ -18,6 +19,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -96,12 +98,17 @@ class Nutzung {
         return String.format(Locale.ROOT, "%04d-%02d-%02d", k.get(Calendar.YEAR), k.get(Calendar.MONTH) + 1, k.get(Calendar.DAY_OF_MONTH));
     }
 
-    static Zaehler lies(Context c, long von) {
-        Set<String> ohne = new HashSet<>(); // Startbildschirm und Systemleisten sind keine Apps
+    /** Startbildschirm und Systemleisten sind keine Apps. */
+    static Set<String> ohne(Context c) {
+        Set<String> ohne = new HashSet<>();
         ohne.add("android"); ohne.add("com.android.systemui");
         for (ResolveInfo r : c.getPackageManager().queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), 0)) if (!r.activityInfo.packageName.equals("com.android.settings")) ohne.add(r.activityInfo.packageName);
+        return ohne;
+    }
+
+    static Zaehler lies(Context c, long von) {
         long jetzt = jetzt();
-        Zaehler z = new Zaehler(ohne);
+        Zaehler z = new Zaehler(ohne(c));
         UsageEvents l = ((UsageStatsManager) c.getSystemService(Context.USAGE_STATS_SERVICE)).queryEvents(von, jetzt);
         UsageEvents.Event e = new UsageEvents.Event();
         while (l != null && l.hasNextEvent()) { l.getNextEvent(e); z.ereignis(e.getEventType(), Math.min(e.getTimeStamp(), jetzt), e.getPackageName(), e.getClassName()); }
@@ -114,20 +121,81 @@ class Nutzung {
     /** Etwas früher anfangen, damit eine App mitzählt, die über Mitternacht offen war. */
     static int heute(Context c) { long a = beginn(0); return minuten(lies(c, a - 4 * STUNDE).gesamt(a, jetzt())); }
 
-    /** {"ok":true,"tage":{"2026-12-23":128},"apps":[["YouTube",52]]} */
+    /** Minuten je App, die längste zuerst: [["YouTube",52]]. Gleicher Name zählt zusammen. */
+    static JSONArray liste(Context c, Map<String, Double> ms, int hoechstens) {
+        Map<String, Double> m = new HashMap<>();
+        for (Map.Entry<String, Double> e : ms.entrySet()) if (e.getValue() >= 30000) { String n = name(c, e.getKey()); m.put(n, e.getValue() + (m.containsKey(n) ? m.get(n) : 0)); }
+        List<Map.Entry<String, Double>> l = new ArrayList<>(m.entrySet());
+        Collections.sort(l, new Comparator<Map.Entry<String, Double>>() { @Override public int compare(Map.Entry<String, Double> a, Map.Entry<String, Double> b) { int k = Double.compare(b.getValue(), a.getValue()); return k != 0 ? k : a.getKey().compareTo(b.getKey()); } });
+        JSONArray j = new JSONArray();
+        for (Map.Entry<String, Double> e : l.subList(0, Math.min(hoechstens, l.size()))) j.put(new JSONArray().put(e.getKey()).put(minuten(Math.round(e.getValue()))));
+        return j;
+    }
+
+    static JSONArray apps(Context c, Zaehler z, long von, long bis, int hoechstens) {
+        Map<String, Double> m = new HashMap<>();
+        for (Map.Entry<String, List<long[]>> e : z.zeiten.entrySet()) m.put(e.getKey(), (double) Zaehler.dauer(e.getValue(), von, bis));
+        return liste(c, m, hoechstens);
+    }
+
+    /** {"ok":true,"tage":{"2026-12-23":128},"je":{"2026-12-23":[["YouTube",52]]},"apps":[["YouTube",52]]} */
     static JSONObject bericht(Context c, int tage) throws JSONException {
         JSONObject o = new JSONObject().put("ok", erlaubt(c));
         if (!o.getBoolean("ok")) return o;
         Zaehler z = lies(c, beginn(tage - 1) - 4 * STUNDE);
-        JSONObject t = new JSONObject();
+        JSONObject t = new JSONObject(), je = new JSONObject();
         // Android hebt die Ereignisse nur einige Tage auf. Ein angeschnittener Tag wird weggelassen.
-        for (int i = tage - 1; i >= 0; i--) { long a = beginn(i); if (i == 0 || z.erstes < a) t.put(tag(a), minuten(z.gesamt(a, i == 0 ? jetzt() : beginn(i - 1)))); }
-        final List<Object[]> l = new ArrayList<>();
-        for (Map.Entry<String, List<long[]>> e : z.zeiten.entrySet()) { int m = minuten(Zaehler.dauer(e.getValue(), beginn(0), jetzt())); if (m > 0) l.add(new Object[]{name(c, e.getKey()), m}); }
-        Collections.sort(l, new Comparator<Object[]>() { @Override public int compare(Object[] a, Object[] b) { return (Integer) b[1] - (Integer) a[1]; } });
-        JSONArray apps = new JSONArray();
-        for (Object[] a : l.subList(0, Math.min(8, l.size()))) apps.put(new JSONArray().put(a[0]).put(a[1]));
-        return o.put("tage", t).put("apps", apps);
+        for (int i = tage - 1; i >= 0; i--) {
+            long a = beginn(i), b = i == 0 ? jetzt() : beginn(i - 1);
+            if (i == 0 || z.erstes < a) { t.put(tag(a), minuten(z.gesamt(a, b))); je.put(tag(a), apps(c, z, a, b, 12)); }
+        }
+        return o.put("tage", t).put("je", je).put("apps", apps(c, z, beginn(0), jetzt(), 8));
+    }
+
+    /**
+     * Was vor dem ersten gezählten Tag war: Android hebt Summen je App für etwa ein halbes Jahr auf, jede über rund einen Monat.
+     * Sie beginnen mitten im Monat und werden deshalb gleichmäßig auf die Kalendermonate verteilt.
+     * {"ok":true,"monate":{"2026-09":{"von":1,"bis":30,"t":30,"m":5900,"a":[["YouTube",1830]]}}}, t in Tagen, m in Minuten
+     */
+    static JSONObject rueckblick(Context c) throws JSONException {
+        JSONObject o = new JSONObject().put("ok", erlaubt(c));
+        if (!o.getBoolean("ok")) return o;
+        Set<String> ohne = ohne(c);
+        Map<Long, Long> ende = new TreeMap<>(); // Beginn und Ende jeder Summe
+        Map<Long, Map<String, Double>> summen = new HashMap<>();
+        List<UsageStats> l = ((UsageStatsManager) c.getSystemService(Context.USAGE_STATS_SERVICE)).queryUsageStats(UsageStatsManager.INTERVAL_MONTHLY, beginn(210), jetzt());
+        if (l != null) for (UsageStats s : l) {
+            long a = s.getFirstTimeStamp(), b = Math.min(s.getLastTimeStamp(), jetzt());
+            if (a <= 0) continue;
+            ende.put(a, Math.max(b, ende.containsKey(a) ? ende.get(a) : 0));
+            if (!summen.containsKey(a)) summen.put(a, new HashMap<String, Double>());
+            Map<String, Double> m = summen.get(a);
+            if (!ohne.contains(s.getPackageName())) m.put(s.getPackageName(), s.getTotalTimeInForeground() + (m.containsKey(s.getPackageName()) ? m.get(s.getPackageName()) : 0));
+        }
+        Map<String, Map<String, Double>> monate = new TreeMap<>(); Map<String, long[]> zeit = new HashMap<>(); // erster und letzter Augenblick, Dauer
+        for (Map.Entry<Long, Long> e : ende.entrySet()) {
+            long a = e.getKey(), b = e.getValue(), alles = 0;
+            for (double d : summen.get(a).values()) alles += (long) d;
+            if (b - a < 24 * STUNDE || alles > b - a) continue; // zu kurz oder unmöglich
+            Calendar k = Calendar.getInstance();
+            for (long von = a; von < b; von = k.getTimeInMillis()) {
+                k.setTimeInMillis(von); k.set(Calendar.DAY_OF_MONTH, 1); k.set(Calendar.HOUR_OF_DAY, 0); k.set(Calendar.MINUTE, 0); k.set(Calendar.SECOND, 0); k.set(Calendar.MILLISECOND, 0); k.add(Calendar.MONTH, 1);
+                long bis = Math.min(b, k.getTimeInMillis()); String m = tag(von).substring(0, 7);
+                if (!monate.containsKey(m)) { monate.put(m, new HashMap<String, Double>()); zeit.put(m, new long[]{von, bis, 0}); }
+                long[] z = zeit.get(m); z[1] = Math.max(z[1], bis); z[2] += bis - von;
+                Map<String, Double> ziel = monate.get(m);
+                for (Map.Entry<String, Double> s : summen.get(a).entrySet()) ziel.put(s.getKey(), s.getValue() * (bis - von) / (b - a) + (ziel.containsKey(s.getKey()) ? ziel.get(s.getKey()) : 0));
+            }
+        }
+        JSONObject j = new JSONObject();
+        for (Map.Entry<String, Map<String, Double>> e : monate.entrySet()) {
+            long[] z = zeit.get(e.getKey()); double alles = 0;
+            for (double d : e.getValue().values()) alles += d;
+            if (z[2] < 24 * STUNDE || alles < 60000) continue;
+            j.put(e.getKey(), new JSONObject().put("von", Integer.parseInt(tag(z[0]).substring(8))).put("bis", Integer.parseInt(tag(z[1] - 1).substring(8)))
+                .put("t", Math.round(z[2] / 8640000.0) / 10.0).put("m", minuten(Math.round(alles))).put("a", liste(c, e.getValue(), 12)));
+        }
+        return o.put("monate", j);
     }
 
     static String name(Context c, String paket) {

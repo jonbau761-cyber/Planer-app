@@ -31,8 +31,9 @@ Nur wenn sich `planer-app/src`, `res` oder `AndroidManifest.xml` ändern, muss d
 ## Bildschirmzeit, Wasser und Sand
 
 - `Nutzung.java` zählt aus den Nutzungsdaten von Android, wie lange Apps zu sehen waren. Den Zugriff schaltet man einmal in den Einstellungen frei. `Erinnerung.java` meldet sich vor und beim Erreichen des Ziels.
-- Android hebt die Daten nur einige Tage auf. Die Tagessummen merkt sich deshalb der Planer (`sc` in Minuten), die Liste der Apps wird nicht gespeichert.
-- Wasser und Sand sind gerechnete Teilchen (`wasserglas` und `sanduhr` in `index.html`). Sie laufen in eigenen Prozessen und nur, solange sie zu sehen sind. Die Richtung der Schwerkraft kommt vom Lagesensor.
+- Android hebt die Daten nur einige Tage auf. Der Planer merkt sich deshalb für jeden Tag die Gesamtzeit (`sc` in Minuten) und die Zeit der größten zwölf Apps (`ap`). Beides bleibt auf dem Handy.
+- Für die Zeit davor gibt es ab 1.5 einen Rückblick: Android hebt Monatssummen je App etwa ein halbes Jahr auf. `Nutzung.rueckblick` verteilt sie auf Kalendermonate, der Planer speichert sie je Monat (`rb`) und benutzt sie nur für Tage, die er nicht selbst gezählt hat. Die Werte sind ungefähr und in der Karte unter „Jahr“ an offenen Punkten zu erkennen.
+- Wasser und Sand sind gerechnete Teilchen (`wasserglas` und `sanduhr` in `index.html`). Der Sand ist eine dichte, fließende Masse: Druck und Reibung werden auf einem groben Gitter gerechnet, die Körner fließen mit und verhaken sich nicht. Beide laufen in eigenen Prozessen und nur, solange sie zu sehen sind. Die Richtung der Schwerkraft kommt vom Lagesensor.
 
 ## Sicherheit
 

@@ -1,5 +1,5 @@
-Mae/wrDiH1Tj9bFPDiKL3LeC4j3DHApjJK+B8T6C9JQAXoXrKe82kfZTa7HjSzEwPu11/Q8MzF+AdeSDmH6XR/WNPVyLcDPkrsZKXgJIjq/92pM1FME7e0vuEL7npSVgRvTO1RTaTULG/OAiedRq8+cFXIz8EiochCP9/qDAplA4OV0SmmJOP6mJciaS8/9MLb41WUAj+JbTYoJFzayCkze2IFrlSahZeu7ZAaqDF9WR+D4Pa6nRs33qaE4oMUsUwIvJq7LRsZ7Ry0JxOPT75vpdPsqMQS9hJfmRnasPj9Gh1dmtBLXzor9ptspRMh0yTndrhDruIzNwFwWhXaIokoXEtHbOHU/JmKYynjlnQGroaBoF346RdXji9L5unneJUVZGV7EldL1iBIaazg6rO/nd1Dw74UO0a6ALhVrbPBxIEplU+FxDT3GgXfQzLX2gz3ci5gGvy11e4L/WnE6fiMIYLjiUfbjbt3hZUtsqq73Vx4ch0aU5ksML59/1GmhO
-PLANER1 1798064355 3
+NL3OL6TTWkLXieYS5gHeBy0e8Ti49d/3oN2D3exvxGDVgHaADKEFiaU8PI9CFG9djn95Ct/cDiLdPKo4qdDNjWhecaxr1mFFxwl4roU0Onow8/ZTEntzQsQ16oBZeXf3Z1veCnYx10uAxLeQFWFwfm+qotgHkQrHSv5SCnWz7ex1qF9+joPpV3dzqlxvncTxt3hyEYZ6zxlTppG7L5X8QkSaU/WcJYFrDjsZ/gA71ZZc8tcfFOmw4IWTRce47+x98VnStBXIQNo39gYRpYtGc6N9foh1R6VTL/4I3eO0HcbuKs1jAu614xt9GDx2DdTenXtTIlv/Hz3/kR/6QYCBd6gpC+OsVcSINNXU8ThadfZ7NoxLn2/8QB4Ncna//KoLYHCvCAzskz+mdvzh77WCckIZh3khbaJMwUgj+PsEl4NWd8EyorSY4+Wrc66GfiuG4Z6URmdCP0cVy+YFZpHyhGsMdraE8uy9YAU3/ra1Z3f2R8LvspGKxV4r7Mzb7H18
+PLANER1 1798067421 3
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -148,7 +148,11 @@ dialog::backdrop{background:#0009}
 .vl i{position:absolute;width:11px;height:11px;margin:-5.5px;border-radius:50%;border:2px solid var(--card);box-sizing:border-box}.vl b.end{position:absolute;left:calc(100% + 12px);transform:translateY(-50%);font-size:14px;font-weight:600;white-space:nowrap}
 .vl .za{position:absolute;top:0;bottom:0;width:1px;background:var(--soft);pointer-events:none}.vl .zp{width:17px;height:17px;margin:-8.5px;border:3px solid var(--card);background:var(--ink);pointer-events:none}
 .vl .tip{position:absolute;transform:translate(-50%,calc(-100% - 14px));background:var(--ink);color:var(--card);border-radius:12px;padding:6px 12px;font-size:14px;white-space:nowrap;pointer-events:none;z-index:2;text-align:center;text-shadow:none}.tip strong{display:block;font-size:15px}
-.xt{position:relative;height:20px;margin:-2px 74px 0 30px;font-size:13px;color:var(--soft)}.xt span{position:absolute;transform:translateX(-50%);white-space:nowrap}.xt .l{transform:none}.xt .r{transform:translateX(-100%)}
+.vl.mo{margin:14px 6px 0 34px;cursor:pointer}.vl.mo>i{background:var(--acc)}.vl.mo>i.ca{background:var(--card);border-color:var(--acc);border-width:2.5px}.vl .tip.unten{transform:translate(-50%,-100%)}
+.sjg{display:grid;gap:18px}.sls{display:flex;gap:16px}.slh{flex:none;width:clamp(96px,31vw,124px);height:250px;box-sizing:border-box;border:5px solid var(--soft);border-radius:27px;padding:4px;position:relative}.slh canvas{display:block;width:100%;height:100%;border-radius:17px}.slh::after{content:'';position:absolute;left:50%;top:8px;width:26px;height:5px;margin-left:-13px;border-radius:9px;background:var(--soft)}
+.sls ul{flex:1;min-width:0;position:relative;height:250px}.sls li{position:absolute;left:0;right:0;transform:translateY(-50%);display:grid;grid-template-columns:13px minmax(0,1fr) auto;column-gap:9px;align-items:center;line-height:1.25}.sls li i{width:13px;height:13px;border-radius:50%}.sls li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sls li strong{white-space:nowrap}.sls li small{grid-column:2/-1;font-size:13px;color:var(--soft)}
+@media(min-width:900px){.sjg{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:48px;align-items:start}.sjg>.hr{border-top:0;padding-top:0}}
+.xt{position:relative;height:20px;margin:-2px 74px 0 30px;font-size:13px;color:var(--soft)}.xt span{position:absolute;transform:translateX(-50%);white-space:nowrap}.xt.mo{margin:4px 6px 0 34px}.xt .an{font-weight:700;color:var(--ink)}.xt .l{transform:none}.xt .r{transform:translateX(-100%)}
 @media(min-width:1000px){.day .tt b{display:block}}
 @media(max-width:999px){.week{grid-template-columns:minmax(0,1fr)}.day{min-height:0;display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:12px;row-gap:0;grid-template-rows:auto auto;padding:12px 16px}.day>header{grid-row:1/3;align-self:start;display:grid;gap:2px}.day header .big{display:block;margin-bottom:3px}.day .mini{grid-column:2;padding:0}.day .items{grid-column:2}}
 @media(max-width:759px){
@@ -163,6 +167,7 @@ nav a{flex:1;flex-direction:column;gap:2px;font-size:13px;padding:5px 0;border-r
 @supports(corner-shape:squircle){.card,.card::after,dialog,.look,.look i,input,select,textarea{corner-shape:superellipse(1.4)}.card,dialog{border-radius:calc(var(--r)*1.25)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}:active{transform:none!important}}
 @media(prefers-reduced-transparency:reduce){nav::before{background:var(--card)}}
+@media(max-width:340px){.hd h1{font-size:22px}}
 </style>
 <style id="stein"></style>
 </head>
@@ -179,7 +184,7 @@ nav a{flex:1;flex-direction:column;gap:2px;font-size:13px;padding:5px 0;border-r
 <script>
 if(!CSS.supports('color','color-mix(in srgb,red,blue)'))document.body.innerHTML='<p style="font:18px sans-serif;padding:60px 24px">Bitte aktualisiere im Play Store „Android System WebView“ und „Chrome“. Danach startet dein Planer.</p>';
 {
-const APP=window.PlanerApp,STAND=1798064355;
+const APP=window.PlanerApp,STAND=1798067421;
 /* ---------- Hilfen ---------- */
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const num=(v,d=0)=>Number.isFinite(+v)?+v:d,de=n=>num(n).toLocaleString('de-DE',{maximumFractionDigits:1}),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
@@ -325,7 +330,7 @@ function addItem(x,quiet){const id='i-'+rid();put(id,{title:x.title,date:x.date|
 
 /* ---------- Zustand der Oberfläche ---------- */
 const VIEWS=['heute','woche','sport','ziele','jahr','ich'];
-let ui={view:'heute',date:null,week:null,year:null,dr:{},dlg:null,dump:null,setup:null,imp:null,sp:'training',ex:null,td:null,mehr:8,vx:null,vg:'',vz:3,sr:7,sb:null},sample=null,dict=null,dl=null,listen=false,busy='',tst=null,tstT,cache={};
+let ui={view:'heute',date:null,week:null,year:null,dr:{},dlg:null,dump:null,setup:null,imp:null,sp:'training',ex:null,td:null,mehr:8,vx:null,vg:'',vz:3,sr:7,sb:null,sm:null},sample=null,dict=null,dl=null,listen=false,busy='',tst=null,tstT,cache={};
 const cur=()=>ui.date||today(),wk=()=>ui.week||mon(today()),plan=()=>{const d=new Date;return d.getFullYear()+(d.getMonth()===11?1:0)},yr=()=>ui.year||plan();
 const dr=id=>`id="${id}" value="${esc(ui.dr[id]||'')}"`,clr=(...i)=>i.forEach(k=>{delete ui.dr[k];const e=$(k);if(e)e.value=''});
 function toast(t,undo,l='Rückgängig'){clearTimeout(tstT);tst=undo;$('toast').innerHTML=`<div class="toast"><span>${esc(t)}</span>${undo?`<button data-a="undo">${l}</button>`:'<button data-a="tclose">OK</button>'}</div>`;tstT=setTimeout(()=>$('toast').innerHTML='',6500)}
@@ -339,16 +344,21 @@ const addBar=ph=>{const v=ui.dr.quick||'',x=v.trim()?parse(v,ui.view==='heute'?c
 const stepper=(k,a,b,l)=>`<div class="fx" style="gap:6px"><button class="btn" style="flex:1" data-a="step" data-n="${k}" data-v="${-a}" aria-label="${l} weniger">${ic('minus')}</button><button class="btn" style="flex:2" data-a="step" data-n="${k}" data-v="${b}" aria-label="${l} mehr">+${de(b)}</button></div>`;
 
 /* ---------- Bildschirmzeit ---------- */
-/* NU: was die Android-App gezählt hat. Tageswerte werden gespeichert, die Liste der Apps nicht. */
-let NU={ok:null,apps:[]},nuAb=0,nuZiel='';
+/* NU: was die Android-App gezählt hat. Gespeichert wird je Tag die Gesamtzeit (sc) und die Zeit je App (ap), je Monat Androids Rückblick (rb). */
+let NU={ok:null,apps:[]},nuAb=0,nuZiel='',nuRb='';
 const hm=m=>{m=Math.round(num(m));const h=Math.floor(m/60),n=m%60;return h?h+'\u00a0h'+(n?'\u00a0'+n+'\u00a0min':''):n+'\u00a0min'},hmin=m=>m>=60?hm(m):m===1?'1 Minute':m+' Minuten';
 const zaehlt=()=>!!GER?.nutzung,erin=()=>S().erin!==false;
 const holNutzung=t=>{if(zaehlt()&&ready&&shown('schirm')&&!document.hidden)GER.nutzung(t)};
 window.appDa=()=>holNutzung(9);
 window.appNutzung=r=>{const alt=NU.ok;NU={ok:!!r?.ok,apps:Array.isArray(r?.apps)?r.apps:[]};
  /* frühere Tage nur ergänzen: Android vergisst mit der Zeit, der Planer nicht */
- for(const[d,m]of Object.entries(r?.tage||{}))if(isDate(d)&&d<=today()){const v=day(d).sc;if(d===today()?v!==m:v==null||m>v)setDay(d,{sc:m})}
+ for(const[d,m]of Object.entries(r?.tage||{}))if(isDate(d)&&d<=today()){const x=day(d),t=d===today(),a=r.je?.[d],p={};if(t?x.sc!==m:x.sc==null||m>x.sc)p.sc=m;if(Array.isArray(a)&&(t||'sc'in p||!x.ap)&&JSON.stringify(a)!==JSON.stringify(x.ap))p.ap=a;if('sc'in p||p.ap)setDay(d,p)}
+ if(NU.ok&&GER?.rueckblick&&nuRb!==today()){nuRb=today();GER.rueckblick()}
  if(NU.ok&&alt===false&&erin())GER.erlaube(false);render()};
+/* Androids Monatssummen, einmal am Tag. Nur für Tage, die der Planer nicht selbst gezählt hat, und nie weniger, als schon da ist: Android vergisst mit der Zeit. */
+window.appRueckblick=r=>{for(const[m,b]of Object.entries(r?.monate||{})){if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(m)||m>today().slice(0,7)||!obj(b)||!(num(b.t)>0)||!Array.isArray(b.a))continue;
+  const o=docs.get('m-'+m)||{},n={von:clamp(num(b.von),1,31),bis:clamp(num(b.bis),1,31),t:num(b.t),m:num(b.m),a:b.a},k=x=>x&&JSON.stringify([x.von,x.bis,x.t,x.m,x.a]);let fehlt=false;for(let d=n.von;d<=n.bis;d++)fehlt||=o.days?.[p2(d)]?.sc==null;
+  if(fehlt&&!(num(o.rb?.t)>n.t+.05)&&k(o.rb)!==k(n))patch('m-'+m,{rb:n})}render()};
 /* Ziel an die App geben, damit sie auch geschlossen erinnern kann */
 function zielAnApp(){if(!zaehlt()||!ready)return;if(!nuAb){nuAb=1;holNutzung(9)}const z=[Math.round(num(T().sc)),shown('schirm')&&erin()&&NU.ok===true],k=z.join();if(NU.ok!==null&&k!==nuZiel){nuZiel=k;GER.ziel(...z)}}
 /* l: [Minuten, Beschriftung]. Was über dem Ziel liegt, ist grau. */
@@ -359,9 +369,36 @@ function schirmKarte(d,x,last){const z=num(T().sc,180),v=x.sc,da=v!=null,w=last.
  const satz=[!da?(heute?'':'Für diesen Tag gibt es keine Daten'):v>z?hmin(v-z)+' drüber':v===z?'Dein Ziel ist erreicht':heute?'Noch '+hmin(z-v)+' übrig':'Im Ziel geblieben',w.length>1?`${ok} von ${w.length} Tagen geschafft`:''].filter(Boolean).join(', ');
  const unten=!GER?stepper('sc',15,15,'Bildschirmzeit').replace('+15<','+15 min<'):!heute?'':!zaehlt()?`<p>Damit der Planer deine Bildschirmzeit lesen kann, brauchst du einmal die neue App-Datei.</p><button class="btn pri" data-a="verz">Zur neuen App-Datei</button>`:NU.ok===false?`<p>Der Planer kann deine Bildschirmzeit selbst mitzählen. Dafür braucht er einmal deine Erlaubnis. Die Zahlen bleiben auf deinem Handy.</p><button class="btn pri" data-a="zugriff">Zugriff erlauben</button>`:'';
  return bild+(da||!unten||!GER?zahl:'')+(satz?`<p class="soft sm" style="margin-top:-6px">${satz}</p>`:'')+unten}
+/* Bildschirmzeit eines Monats: t Tage mit zusammen min Minuten, davon g selbst gezählt und ca aus Androids Rückblick. ap: Minuten je App an at Tagen mit am Minuten */
+function schirmMonat(m){const o=docs.get('m-'+m)||{},z=num(T().sc,180),b=o.rb,r={t:0,min:0,g:0,ok:0,ca:0,at:0,am:0,ap:new Map},dazu=(l,f)=>{for(const[n,v]of l)r.ap.set(String(n),(r.ap.get(String(n))||0)+num(v)*f)};
+ for(const x of Object.values(o.days||{}))if(x.sc!=null){const v=num(x.sc);r.t++;r.g++;r.min+=v;if(v<=z)r.ok++;if(Array.isArray(x.ap)){r.at++;r.am+=v;dazu(x.ap,1)}}
+ if(obj(b)&&num(b.t)>0){let n=0;for(let d=num(b.von);d<=num(b.bis);d++)if(o.days?.[p2(d)]?.sc==null)n++;const f=n/num(b.t);if(n){r.t+=n;r.at+=n;r.ca=n;r.min+=num(b.m)*f;r.am+=num(b.m)*f;dazu(b.a||[],f)}}return r}
+const schirmSumme=l=>l.reduce((s,r)=>{for(const k of['t','min','g','ok','ca','at','am'])s[k]+=r[k];for(const[n,v]of r.ap)s.ap.set(n,(s.ap.get(n)||0)+v);return s},{t:0,min:0,g:0,ok:0,ca:0,at:0,am:0,ap:new Map});
+/* Die fünf größten Apps und der Rest, in Prozent, zusammen genau 100 */
+function anteile(r){const l=[...r.ap].sort((a,b)=>b[1]-a[1]),s=Math.max(r.am,l.reduce((a,x)=>a+x[1],0));if(!l.length||!r.at||!(s>0))return[];
+ const w=l.filter(x=>x[1]/s>=.01).slice(0,5).map(([n,v])=>({n,v})),rest=s-w.reduce((a,x)=>a+x.v,0);if(rest/s>=.005)w.push({n:'Andere',v:rest,rest:true});
+ const g=w.reduce((a,x)=>a+x.v,0);for(const x of w){x.p=Math.floor(x.v/g*100);x.u=x.v/g*100-x.p;x.m=x.v/r.at}
+ let f=100-w.reduce((a,x)=>a+x.p,0);for(const x of[...w].sort((a,b)=>b.u-a.u))if(f-->0)x.p++;return w}
+/* Karte unter „Jahr“: ein Punkt je Monat, darunter die Apps als Sandschichten im Handy */
+function schirmJahr(j){/* im Dezember steht hier schon das nächste Jahr, gezählt ist aber nur das laufende */const J=new Date().getFullYear(),y=j===plan()?J:j,ms=Array.from({length:12},(_,i)=>schirmMonat(y+'-'+p2(i+1)));if(!ms.some(r=>r.t))return'';
+ const z=num(T().sc,180),g=schirmSumme(ms),v=ms.map(r=>r.t?r.min/r.t:null),mx=Math.max(z,...v.map(x=>num(x))),st=mx<=240?60:mx<=480?120:240,hi=Math.ceil(mx*1.02/st)*st,H=170,X=i=>+((i+.5)/12*100).toFixed(2),Y=v=>+(H-v/hi*H).toFixed(1),sm=v[ui.sm]!=null?ui.sm:null,mon=i=>fmt(y+'-'+p2(i+1)+'-01',{month:'long'});
+ const p=v.flatMap((x,i)=>x==null?[]:[[X(i),Y(x),(ms[i].ca>ms[i].g?'etwa ':'')+hm(x)+' am Tag',mon(i),i]]);let gl='';for(let k=0;k<=hi;k+=st)gl+=`<div class="gl" style="top:${Y(k)}px"><span>${k/60} h</span></div>`;
+ const bild=`<div class="vl mo" data-k="sjl" data-a="sm" tabindex="0" role="group" aria-label="Bildschirmzeit je Monat, im Schnitt ${hm(g.min/g.t)} am Tag, Ziel höchstens ${hm(z)}. Mit den Pfeiltasten von Monat zu Monat." data-p="${esc(JSON.stringify(p))}" data-w="${sm??''}" style="height:${H}px">${gl}<svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="M0 ${Y(z)}H100" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/><path d="${p.map((q,n)=>(n&&p[n-1][4]===q[4]-1?'L':'M')+q[0]+' '+q[1]).join('')}" fill="none" stroke="var(--acc)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${p.map(q=>`<i class="${ms[q[4]].ca>ms[q[4]].g?'ca':''}" style="left:${q[0]}%;top:${q[1]}px"></i>`).join('')}<div class="zw"></div></div><div class="xt mo" aria-hidden="true">${[..."JFMAMJJASOND"].map((b,i)=>`<span class="${i===sm?'an':''}" style="left:${X(i)}%">${b}</span>`).join('')}</div>`;
+ const l=anteile(sm==null?g:ms[sm]),f=toene(l.filter(x=>!x.rest).length).reverse(),G=stil(),h=250,o=[];for(const x of l)x.f=x.rest?misch(G.card,G.d?'#ffffff':'#000000',.42):f.shift();
+ /* jede Zeile auf Höhe ihrer Schicht, mit genug Abstand */
+ let u=0;l.forEach((x,i)=>{o[i]=Math.min(h-9-(u+x.p/2)/100*(h-32),i?o[i-1]-41:h-19);u+=x.p});for(let i=l.length-1,m=19;i>=0;i--,m+=41)o[i]=Math.max(o[i],m);
+ const womit=l.length?`<div class="sls"><span class="slh" aria-hidden="true"><canvas data-sl="${esc(JSON.stringify(l.map(x=>[x.p,x.f])))}"></canvas></span><ul>${l.map((x,i)=>`<li style="top:${o[i].toFixed(0)}px"><i style="background:${x.f}"></i><span>${esc(x.n)}</span><strong>${x.p} %</strong><small>${hm(Math.max(1,x.m))} am Tag</small></li>`).join('')}</ul></div>`
+  :!zaehlt()?'':GER.rueckblick?'<p class="soft">Für diese Zeit gibt es keine Zahlen je App.</p>':'<p class="soft">Für die Prozente je App brauchst du einmal die neue App-Datei.</p><button class="btn pri" style="justify-self:start" data-a="verz">Zur neuen App-Datei</button>';
+ return card('sj','Bildschirmzeit'+(y===j?'':' '+y),`<div class="sjg"><div class="st" style="gap:8px"><p class="big">${hm(g.min/g.t)} <small>am Tag im Schnitt</small></p>${g.g?`<p class="soft sm">${g.ok} von ${g.g} ${g.ca?'gezählten ':''}Tagen im Ziel</p>`:''}${bild}<p class="soft sm">Gestrichelt: dein Ziel, höchstens ${hm(z)}.${p.some(q=>ms[q[4]].ca>ms[q[4]].g)?' Offene Punkte sind ungefähre Werte aus Android.':''}${g.ap.size?' Tippe auf einen Monat für seine Apps.':''}</p></div>${womit?`<div class="st hr" style="gap:14px"><div class="fx sp" style="min-height:44px"><h3>Womit ${sm==null?'im ganzen Jahr':'im '+mon(sm)}</h3>${sm==null?'':'<button class="btn" data-a="sm">Ganzes Jahr</button>'}</div>${womit}</div>`:''}</div>`,{i:'handy'})}
+/* Zeitachse: Was sich berühren würde, fällt weg. „Heute“ bleibt immer. */
+function achsen(){for(const x of document.querySelectorAll('.xt:not(.mo)')){let g=1e9;for(const s of[...x.children].reverse()){s.hidden=false;const b=s.getBoundingClientRect();if(b.right+6>g)s.hidden=true;else g=b.left}}}
+/* Sandschichten malen: von unten die größte App, die Grenzen leicht gewellt */
+function schichten(){const q=Math.min(3,devicePixelRatio||1),k=q>2?2:1;for(const c of document.querySelectorAll('canvas[data-sl]')){const w=Math.round(c.clientWidth*q/k),h=Math.round(c.clientHeight*q/k),id=c.dataset.sl+w+'x'+h;if(!w||c.fertig===id&&c.width===w)continue;c.fertig=id;c.width=w;c.height=h;
+  const x=c.getContext('2d'),im=x.createImageData(w,h),l=JSON.parse(c.dataset.sl),e=q/k;let s=7,u=0;const zf=()=>(s=s*16807%2147483647)/2147483647,g=l.map(([p,f],i)=>({y:h-(u+=p)/100*(h-14*e),f:[1,3,5].map(i=>parseInt(f.slice(i,i+2),16)),a:zf()*6,b:zf()*6,m:(i===l.length-1?.8:1.4+zf()*1.4)*e}));
+  for(let j=0,o=0;j<h;j++)for(let i=0;i<w;i++,o+=4){const r=(zf()-.5)*2.4*e,n=g.findIndex(b=>j>b.y+b.m*(Math.sin(i/w*7+b.a)+.6*Math.sin(i/w*15+b.b))+r);if(n<0)continue;const t=zf(),m=t<.18?-.3:t>.86?.42:(t-.5)*.24;for(let c=0;c<3;c++){const v=g[n].f[c];im.data[o+c]=m<0?v*(1+m):v+(255-v)*m}im.data[o+3]=255}x.putImageData(im,0,0)}}
 /* Zeiträume im Verlauf: Tage, beim Jahr der Schnitt je Monat */
 function schirmWerte(n){const t=today();if(n<365)return Array.from({length:n},(_,i)=>{const d=plus(t,i-n+1);return[day(d).sc,WD[wd(d)-1],i===n-1?'heute':fmt(d,{weekday:'short',day:'numeric',month:'long'})]});
- return Array.from({length:12},(_,i)=>{const a=D(t.slice(0,8)+'01');a.setMonth(a.getMonth()-11+i);const m=iso(a).slice(0,7),v=Object.values(docs.get('m-'+m)?.days||{}).map(x=>x.sc).filter(x=>x!=null);return[v.length?v.reduce((a,b)=>a+b,0)/v.length:null,fmt(m+'-01',{month:'short'})[0],'im Schnitt, '+fmt(m+'-01',{month:'long',year:'numeric'})]})}
+ return Array.from({length:12},(_,i)=>{const a=D(t.slice(0,8)+'01');a.setMonth(a.getMonth()-11+i);const m=iso(a).slice(0,7),r=schirmMonat(m);return[r.t?r.min/r.t:null,fmt(m+'-01',{month:'short'})[0],'im Schnitt, '+fmt(m+'-01',{month:'long',year:'numeric'}),r]})}
 
 /* ---------- Ansichten ---------- */
 const V={};
@@ -424,8 +461,8 @@ function verlauf(e,l,sel){const all=toene(l.length),z=num(ui.vz,3),erst=e.sets[0
  const pkt=s.filter(on).flatMap(x=>x.p.map(q=>[+X(q.d).toFixed(2),+Y(num(q.v)).toFixed(1),(l.length>1||x.g?gname(x.g)+': ':'')+einh(e,q.v),near(q.d)])).sort((p,q)=>p[0]-q[0]);
  return`<div class="vl" data-k="vl" data-a="vp" tabindex="0" role="group" aria-label="${esc('Verlauf '+e.name+'. Zuletzt '+en.map(q=>gname(q.x.g)+': '+einh(e,q.x.p.at(-1).v)).join(', ')+'. Mit den Pfeiltasten von Punkt zu Punkt.')}" data-p="${esc(JSON.stringify(pkt))}" style="height:${H}px">${gl}<svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true">${en.map(q=>`<path d="M${q.ex.toFixed(2)} ${q.ey.toFixed(1)}L100 ${q.y.toFixed(1)}" stroke="${fa(q.x)}" stroke-width="1" opacity=".45" vector-effect="non-scaling-stroke"/>`).join('')}${[...s].sort((p,q)=>on(p)-on(q)).map(x=>`<path d="${x.p.map((q,n)=>(n?'L':'M')+X(q.d).toFixed(2)+' '+Y(num(q.v)).toFixed(1)).join('')}" fill="none" stroke="${on(x)?fa(x):'var(--soft)'}" stroke-width="${on(x)?ein===null?(1.8+(l.length>1?x.n/(l.length-1):0)*1.4).toFixed(2):2.6:1.3}" ${on(x)?'':'opacity=".4"'} stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`).join('')}</svg>${s.filter(on).map(x=>(ein===null?x.p.slice(-1):x.p).map(q=>`<i style="left:${X(q.d).toFixed(2)}%;top:${Y(num(q.v)).toFixed(1)}px;background:${fa(x)}"></i>`).join('')).join('')}${en.map(q=>`<b class="end" style="top:${q.y.toFixed(1)}px">${q.t}</b>`).join('')}<div class="zw"></div></div><div class="xt" aria-hidden="true">${marken(a,today()).map(([x,t])=>`<span class="${x<.04?'l':x>.96?'r':''}" style="left:${(x*100).toFixed(2)}%">${t}</span>`).join('')}</div>`}
 /* Punkt antippen, überfahren oder mit den Pfeiltasten ansteuern */
-function zeig(v,n){const z=v?.querySelector('.zw');if(!z)return;const p=JSON.parse(v.dataset.p)[n];v.dataset.n=p?n:'';z.innerHTML=p?`<div class="za" style="left:${p[0]}%"></div><i class="zp" style="left:${p[0]}%;top:${p[1]}px"></i><div class="tip" role="status" style="left:${p[0]}%;top:${p[1]}px"><strong>${esc(p[2])}</strong>${esc(p[3])}</div>`:'';if(p){const t=z.querySelector('.tip'),a=t.getBoundingClientRect(),k=v.closest('.card').getBoundingClientRect(),q=Math.max(0,k.left+10-a.left)-Math.max(0,a.right-k.right+10);if(q)t.style.marginLeft=q+'px'}}
-const naechster=(v,x,y)=>{const b=v.getBoundingClientRect();let n=-1,m=1e9;JSON.parse(v.dataset.p).forEach((p,i)=>{const d=Math.hypot(b.left+p[0]/100*b.width-x,b.top+p[1]-y);if(d<=m)m=d,n=i});return n};
+function zeig(v,n){const z=v?.querySelector('.zw');if(!z)return;const P=JSON.parse(v.dataset.p),mo=v.dataset.a==='sm';if(n<0&&v.dataset.w)n=P.findIndex(p=>p[4]===+v.dataset.w);/* je Monat: das Schild steht unter der Linie, wenn oben kein Platz ist */const p=P[n],tief=mo&&p?.[1]<88;v.dataset.n=p?n:'';z.innerHTML=p?`<div class="za" style="left:${p[0]}%"></div><i class="zp" style="left:${p[0]}%;top:${p[1]}px"></i><div class="tip ${tief?'unten':''}" role="status" style="left:${p[0]}%;top:${tief?v.clientHeight-10:p[1]}px"><strong>${esc(p[2])}</strong>${esc(p[3])}</div>`:'';if(p){const t=z.querySelector('.tip'),a=t.getBoundingClientRect(),k=v.closest('.card').getBoundingClientRect(),q=Math.max(0,k.left+10-a.left)-Math.max(0,a.right-k.right+10);if(q)t.style.marginLeft=q+'px'}}
+const naechster=(v,x,y)=>{const b=v.getBoundingClientRect(),mo=v.dataset.a==='sm';let n=-1,m=1e9;JSON.parse(v.dataset.p).forEach((p,i)=>{const d=Math.hypot(b.left+p[0]/100*b.width-x,mo?0:b.top+p[1]-y);if(d<=m)m=d,n=i});return n};
 const SP={
 verlauf(){const l=ix().exl;if(!l.length)return card('vl0','Noch kein Verlauf','<p class="soft">Leg eine Übung an und trag deine Sätze ein. Dann siehst du hier, wie du dich mit jedem Gewicht entwickelst.</p><button class="btn" style="align-self:start" data-a="sp" data-v="training">Zum Training</button>',{i:'pokal'});
  const e=l.find(x=>x.id===ui.vx)||(curEx().sets.length?curEx():l.find(x=>x.sets.length)||curEx()),w=reihen(e),sel=ui.vg!==''&&w.some(x=>x.g===+ui.vg)?+ui.vg:null;
@@ -459,6 +496,7 @@ V.jahr=()=>{
  const hs=ix().habits.filter(h=>!h.to).map(h=>{let a=0,b=0;for(let n=0;n<30;n++){const d=plus(t0,-n);if(due(d).some(q=>q.id===h.id)){a++;if(day(d).h?.[h.id])b++}}return[h,a?b/a:0,run(h)]});
  return card('yr','',`<div class="year">${ms}</div><div class="fx wr sm hr" style="gap:8px 20px"><span class="fx">Leerer Tag <span class="scl">${[0,30,60,100].map(v=>`<i style="--v:${v}%"></i>`).join('')}</span> voller Tag</span><span>Punkt: schon etwas geplant</span></div>`)
  +card('fig',`${y} bisher`,`<div class="figs">${[[full,'Tage gut gefüllt'],[done,'Aufgaben und Termine erledigt'],[sl.length?de(sl.reduce((a,b)=>a+b,0)/sl.length)+' h':'–','Schlaf im Schnitt'],[de(mv/60)+' h','bewegt'],[de(pages),'Seiten gelesen'],[ix().logs.filter(l=>l.date.startsWith(y+'-')).length,'Trainings']].map(([a,b])=>`<div><span class="big">${a}</span>${b}</div>`).join('')}</div>`)
+ +(shown('schirm')?schirmJahr(y):'')
  +(hs.length?card('hst','Gewohnheiten, letzte 30 Tage',`<div class="st">${hs.map(([h,p,n])=>`<div><div class="fx sp"><strong>${esc(h.name)}</strong><span class="sm">${Math.round(p*100)} %, ${n} in Folge</span></div><div class="bar"><i style="width:${p*100}%"></i></div></div>`).join('')}</div>`):'');
 };
 const QS=[['q1','Was soll in diesem Jahr anders werden?','Fitter werden, 5.000 € zurücklegen, mehr Zeit mit Freunden'],['q2','Wie sieht ein normaler Tag bei dir aus?','Arbeit 9 bis 17 Uhr, Dienstag abends Training'],['q3','Welche Gewohnheiten willst du aufbauen?','Morgens spazieren, abends lesen'],['q4','Was willst du lassen?','Rauchen, Handy im Bett']];
@@ -480,7 +518,7 @@ V.ich=()=>{
  +`<div class="two" data-k="two">${card('tar','Deine Tageswerte',`<label for="name">Dein Name<input id="name" data-i="name" value="${esc(s.name)}" autocomplete="given-name"></label><div class="cols" style="grid-template-columns:1fr 1fr">${nf('w','Wasser, Gläser',1,20)}${nf('sl','Schlaf, Stunden',4,12,.5)}${nf('mv','Bewegung, Minuten',5,300,5)}${nf('pg','Lesen, Seiten',1,200)}${nf('sc','Bildschirmzeit, Minuten',15,720,15)}${nf('tr','Training, Tage pro Woche',1,7)}</div>`)}
  ${card('cards','Karten auf „Heute“',`<div class="chips">${Object.entries(CARDS).map(([k,l])=>`<button class="chip" data-a="cardtog" data-v="${k}" aria-pressed="${shown(k)}">${l}</button>`).join('')}</div><p class="soft sm">Ausgeblendete Karten zählen nicht für den Tagesring.</p>`)}</div>`
  +card('hm','Gewohnheiten',`<ul class="st">${hs.map(h=>`<li class="fx wr sp" data-k="${h.id}"><input id="hn-${h.id}" data-i="hname" data-id="${h.id}" value="${esc(h.name)}" aria-label="Name der Gewohnheit" style="flex:1 1 200px;width:auto"><span class="fx" style="gap:4px"><span class="days">${WD.map((w,n)=>`<button data-a="hday" data-id="${h.id}" data-v="${n+1}" aria-pressed="${(h.days||[]).includes(n+1)}" aria-label="${WL[n]}">${w}</button>`).join('')}</span>${ib('hdel','x','Gewohnheit beenden',`data-id="${h.id}"`)}</span></li>`).join('')||'<li class="soft">Noch keine angelegt.</li>'}</ul>${mini('habit','Neue Gewohnheit')}`)
- +card('ver','Version',`<p>Version ${esc(APP.version())}, Stand ${new Date(STAND*1000).toLocaleString('de-DE',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})}</p><p class="soft">Neue Versionen lädt die App beim Öffnen von selbst.</p><button class="btn" style="align-self:start" data-a="suchen">Nach Updates suchen</button>${APP.version()==='1.4'?'':'<p>Bildschirmzeit, Erinnerungen und die Schwerkraft im Wasserglas brauchen einmal die App-Datei 1.4. Lade sie und installiere sie über die alte. Deine Einträge bleiben erhalten.</p><a class="btn pri" style="align-self:start;text-decoration:none" href="https://github.com/jonbau761-cyber/Planer-app/raw/main/download/mein-planer.apk">App-Datei laden</a>'}`)
+ +card('ver','Version',`<p>Version ${esc(APP.version())}, Stand ${new Date(STAND*1000).toLocaleString('de-DE',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})}</p><p class="soft">Neue Versionen lädt die App beim Öffnen von selbst.</p><button class="btn" style="align-self:start" data-a="suchen">Nach Updates suchen</button>${APP.version()==='1.5'?'':'<p>Für die Bildschirmzeit mit allen Apps, die Erinnerungen und die Schwerkraft im Wasserglas brauchst du einmal die App-Datei 1.5. Lade sie und installiere sie über die alte. Deine Einträge bleiben erhalten.</p><a class="btn pri" style="align-self:start;text-decoration:none" href="https://github.com/jonbau761-cyber/Planer-app/raw/main/download/mein-planer.apk">App-Datei laden</a>'}`)
  +card('bak','Sicherung',`<p>${localOnly?'Deine Einträge liegen nur in dieser App auf deinem Handy. Löschst du die App, sind sie weg. Speichere deshalb ab und zu eine Sicherung.':'Deine Einträge liegen in deinem privaten Bereich dieser Seite. Du siehst sie auf jedem Gerät, auf dem du bei Claude angemeldet bist.'}</p><div class="fx wr">${dl||localOnly&&!window.claude?'<button class="btn" data-a="export">Sicherung speichern</button>':''}<button class="btn" data-a="copyb">Sicherung kopieren</button><label class="btn" for="file">Sicherung laden</label><input type="file" id="file" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0"></div>${ui.imp?`<div class="fx wr"><span>${ui.imp.length} Einträge gefunden. Gleiche Einträge werden ersetzt.</span><button class="btn pri" data-a="impok">Laden</button><button class="btn" data-a="impno">Abbrechen</button></div>`:''}`,{});
 };
 function head(){
@@ -493,11 +531,11 @@ function head(){
  return hd(S().name?esc(S().name):'Einstellungen','So wie du es magst');
 }
 const DL={
- schirm(){const n=ui.sr,z=num(T().sc,180),l=schirmWerte(n),an=ui.sb==null||ui.sb>=l.length?l.length-1:ui.sb,t=today(),alle=Array.from({length:n},(_,i)=>day(plus(t,-i)).sc).filter(v=>v!=null),ok=alle.filter(v=>v<=z).length,[v,,wann]=l[an];
+ schirm(){const n=ui.sr,z=num(T().sc,180),l=schirmWerte(n),an=ui.sb==null||ui.sb>=l.length?l.length-1:ui.sb,t=today(),g=n===365?schirmSumme(l.map(x=>x[3])):Array.from({length:n},(_,i)=>day(plus(t,-i)).sc).filter(v=>v!=null).reduce((s,v)=>({t:s.t+1,g:s.g+1,min:s.min+num(v),ok:s.ok+(v<=z)}),{t:0,g:0,min:0,ok:0}),[v,,wann]=l[an];
   return`<div class="st" style="gap:16px"><div class="fx sp"><h2>Bildschirmzeit</h2>${ib('dclose','x','Schließen')}</div><div class="seg" role="group" aria-label="Zeitraum" style="display:grid;grid-template-columns:repeat(3,auto);width:100%">${[[7,'7 Tage'],[30,'30 Tage'],[365,'1 Jahr']].map(([k,b])=>`<button data-a="sr" data-v="${k}" aria-pressed="${n===k}" style="white-space:nowrap;padding-inline:8px">${b}</button>`).join('')}</div>
   <p class="big">${v==null?'–':hm(v)} <small>${wann}</small></p>
-  <button class="szk" data-a="sb" data-v="${l.length}" aria-label="Diagramm: ${alle.length?`im Schnitt ${hm(alle.reduce((a,b)=>a+b,0)/alle.length)} am Tag, `:''}Ziel höchstens ${hm(z)}. Antippen zeigt einen einzelnen Wert">${balken(l,z,150,an,{ohne:n===30})}</button>${n===30?`<div class="fx sp soft sm" style="margin-top:-10px"><span>${fmt(plus(t,-29),{day:'numeric',month:'short'})}</span><span>Heute</span></div>`:''}
-  <p>${alle.length?`<strong>${hm(alle.reduce((a,b)=>a+b,0)/alle.length)}</strong> am Tag im Schnitt, ${ok} von ${alle.length} ${alle.length===1?'Tag':'Tagen'} im Ziel.`:'Hier siehst du deinen Verlauf, sobald es die ersten Zahlen gibt.'}</p>
+  <button class="szk" data-a="sb" data-v="${l.length}" aria-label="Diagramm: ${g.t?`im Schnitt ${hm(g.min/g.t)} am Tag, `:''}Ziel höchstens ${hm(z)}. Antippen zeigt einen einzelnen Wert">${balken(l,z,150,an,{ohne:n===30})}</button>${n===30?`<div class="fx sp soft sm" style="margin-top:-10px"><span>${fmt(plus(t,-29),{day:'numeric',month:'short'})}</span><span>Heute</span></div>`:''}
+  <p>${g.t?`<strong>${hm(g.min/g.t)}</strong> am Tag im Schnitt${g.g?`, ${g.ok} von ${g.g} ${g.ca?'gezählten ':''}${g.g===1?'Tag':'Tagen'} im Ziel`:''}.`:'Hier siehst du deinen Verlauf, sobald es die ersten Zahlen gibt.'}</p>
   ${NU.ok&&NU.apps.length?`<div class="st" style="gap:10px"><h3>Heute am meisten genutzt</h3>${NU.apps.slice(0,5).map(([a,m])=>`<div><div class="fx sp"><span style="overflow-wrap:anywhere">${esc(a)}</span><span class="soft" style="white-space:nowrap">${hm(m)}</span></div><div class="anteil"><i style="width:${clamp(num(m)/num(NU.apps[0][1],1)*100,2,100)}%"></i></div></div>`).join('')}</div>`:''}
   <div class="st" style="gap:10px"><h3>Dein Ziel am Tag</h3><div class="fx" style="gap:6px"><button class="btn" style="flex:1" data-a="sziel" data-v="-15" aria-label="Ziel um 15 Minuten senken">${ic('minus')}</button><strong style="flex:2;text-align:center;font-size:20px" role="status">${hm(z)}</strong><button class="btn" style="flex:1" data-a="sziel" data-v="15" aria-label="Ziel um 15 Minuten erhöhen">${ic('plus')}</button></div></div>
   ${zaehlt()?`<div class="st" style="gap:10px"><h3>Erinnerung</h3><div class="seg" role="group" aria-label="Erinnerung" style="justify-self:start"><button data-a="serin" data-v="1" aria-pressed="${erin()}">An</button><button data-a="serin" data-v="" aria-pressed="${!erin()}">Aus</button></div><p class="soft sm">Eine Nachricht etwa 30 Minuten vor deinem Ziel und eine, wenn du es erreichst.</p>${erin()&&NU.ok&&!GER.darfMelden()?'<button class="btn" data-a="serl">Nachrichten erlauben</button>':''}</div>`:GER?'':'<p class="soft sm">Die Android-App zählt von selbst mit. Hier im Browser trägst du die Zeit von Hand ein.</p>'}</div>`},
@@ -559,6 +597,7 @@ body::before{background-image:${seite},linear-gradient(${sv},${sv}),${bildSt};ba
 .card::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;border:1px solid var(--rand);background-origin:border-box;background-repeat:no-repeat,repeat,repeat;background-size:460px 420px,auto,560px}
 ${[0,1,2,3].map(n=>`.card:nth-child(4n+${n+1})::after{background-image:${ecke[n]},linear-gradient(${schl},${schl}),${bildSt};background-position:${ort[n]},0 0,${n*170+40}px ${n*230+90}px}`).join('\n')}
 ${[1,2,3].map(n=>`.row:nth-child(4n+${n}) .card::after,.goals:nth-child(4n+${n}) .card::after{background-position:${ort[(n+1)%4]},0 0,${n*210}px ${n*130}px}`).join('')}
+.card[data-k=sj]:nth-child(n)::after{background-image:${ecke[3]},linear-gradient(${schl},${schl}),${bildSt};background-position:${ort[3]},0 0,210px 130px}
 .card.still:nth-child(n)::after{background-image:linear-gradient(${schl},${schl}),${bildSt};background-size:auto,560px;background-position:0 0,40px 90px;background-repeat:repeat}
 dialog{background-image:linear-gradient(${schl},${schl}),${bildSt};background-size:auto,560px}
 .bar{background-image:${leer}}.bar i{background-image:${rissbild(1400,22,l,M,G.d,b)}}
@@ -613,45 +652,65 @@ al=min(1.,al)*min(1.,kante*q*.7);gl_FragColor=vec4(c*al,al);}`);
   weiter(s){const dt=1/120;zeit+=s*dt;for(let k=Math.ceil(s*1.5);k--&&n<soll;){X[n]=45+(Math.random()-.5)*4;Y[n]=11+k*2.6;U[n]=(Math.random()-.5)*12;V[n]=230;n++}
    for(let k=Math.ceil((n-soll)*.1);n>soll&&k--;){let b=0,m=1e9;for(let i=0;i<n;i++){const t=X[i]*gx+Y[i]*gy;if(t<m)m=t,b=i}n--;for(const z of[X,Y,U,V])z[b]=z[n]}
    for(let k=0;k<s;k++)schritt(dt)}}}
-/* Sand im Handy: Körner mit Reibung (Position Based Dynamics), Maße wie im SVG 66 x 110, innen 6.6..59.4 x 6.6..103.4. Jedes gerechnete Korn wird als viele feine gezeichnet. */
+/* Sand als dichte, fließende Masse: Auf einem groben Gitter wird gerechnet, wohin sie sich bewegt. Druck hält sie auseinander, zieht aber nie, Reibung hält sie bis zu einem Hang fest. Die feinen Körner werden mitgenommen, deshalb verhakt sich keins und jede Lücke läuft zu. */
 function sanduhr(cv,q){
- const d=1.9,MAX=1500,Z=900,x0=6.6,x1=59.4,y0=6.6,y1=103.4,rk=8,C=d*1.35,GX=Math.ceil(66/C)+1,GY=Math.ceil(110/C)+1,neu=(n=MAX)=>new Float32Array(n),X=neu(),Y=neu(),U=neu(),V=neu(),PX=neu(),PY=neu(),W=neu(),Q=neu().map((_,i)=>d*(.88+.24*((i*61)%97)/97)/2),K=new Uint8Array(MAX),still=new Uint8Array(MAX),I=new Uint16Array(MAX*8),J=I.slice(),kopf=new Int16Array(GX*GY),nx=new Int16Array(MAX);
- const FL=14,ST=260,N=MAX*(FL+1)+ST,ort=neu(N*2),art=neu(N*2),ab=neu(MAX*FL*2),ton=[0,1,1,2,2,2,3,3,3,3,4,4,4,5];
- for(let i=0;i<N;i++){const f=i-MAX;art[2*i]=f<0?2.3:.34+Math.random()*.3;art[2*i+1]=f<0?1:ton[Math.random()*14|0];if(f>=0&&f<MAX*FL){const w=Math.random()*6.283,r=1.35*Math.sqrt(Math.random());ab[2*f]=Math.cos(w)*r;ab[2*f+1]=Math.sin(w)*r}}
- let n=0,soll=0,gx=0,gy=1,staub=[],rest=0,farben=[],schlaf=0,sx=0,sy=1,alt=true;cv.width=66*q;cv.height=110*q;
- const ecke=(x,y)=>[clamp(x,x0+rk,x1-rk),clamp(y,y0+rk,y1-rk)];
- const wand=i=>{const r=Q[i];let x=PX[i],y=PY[i];x=x<x0+r?x0+r:x>x1-r?x1-r:x;y=y<y0+r?y0+r:y>y1-r?y1-r:y;PX[i]=x;PY[i]=y;if((x<x0+rk||x>x1-rk)&&(y<y0+rk||y>y1-rk)){const[a,b]=ecke(x,y),l=Math.hypot(x-a,y-b);if(l>rk-r){PX[i]=a+(x-a)/l*(rk-r);PY[i]=b+(y-b)/l*(rk-r)}}};
- function schritt(dt){for(let i=0;i<n;i++){U[i]=(U[i]+gx*Z*dt)*.997;V[i]=(V[i]+gy*Z*dt)*.997;PX[i]=X[i]+U[i]*dt;PY[i]=Y[i]+V[i]*dt;wand(i)}
-  kopf.fill(-1);for(let i=0;i<n;i++){const c=(PX[i]/C|0)+GX*(PY[i]/C|0);nx[i]=kopf[c];kopf[c]=i}
-  /* vom Boden nach oben sortiert: so trägt der Haufen sich selbst. Quer dazu gemischt, damit keine Seite bevorzugt wird */
-  let m=0;const R2=(d*1.25)**2,m0=Math.max(.3,Math.hypot(gx,gy)),ox=gx/m0,oy=gy/m0,rei=(b,a)=>{for(let i=kopf[a+GX*b];i>=0;i=nx[i])for(let v=b-1;v<=b+1;v++)if(v>=0&&v<GY)for(let u=a-1;u<=a+1;u++)if(u>=0&&u<GX)for(let j=kopf[u+GX*v];j>=0;j=nx[j])if(j>i){const x=PX[i]-PX[j],y=PY[i]-PY[j];if(x*x+y*y<R2&&m<I.length){I[m]=i;J[m++]=j}}};
-  if(Math.abs(gy)>=Math.abs(gx))for(let k=0;k<GY;k++)for(let a=0;a<GX;a++)rei(gy<0?k:GY-1-k,a*11%GX);else for(let k=0;k<GX;k++)for(let b=0;b<GY;b++)rei(b*15%GY,gx<0?k:GX-1-k);
-  K.fill(0);for(let it=0;it<7;it++){for(let k=0;k<m;k++){const i=I[k],j=J[k],dd=Q[i]+Q[j];let a=PX[i]-PX[j],b=PY[i]-PY[j],l=a*a+b*b;if(l>=dd*dd)continue;l=Math.sqrt(l)||1e-4;a/=l;b/=l;if(!it){K[i]++;K[j]++}const p=dd-l,ob=a*ox+b*oy,wi=ob>.15?.28:ob<-.15?.72:.5,wj=1-wi;PX[i]+=a*p*wi;PY[i]+=b*p*wi;PX[j]-=a*p*wj;PY[j]-=b*p*wj;
-    /* Reibung: hält die Körner fest, solange sie genug Druck haben */
-    let s=PX[i]-X[i]-PX[j]+X[j],t=PY[i]-Y[i]-PY[j]+Y[j];const z=s*a+t*b,pf=Math.min(p,Math.max(0,-z)*1.1+p*.05);s-=z*a;t-=z*b;const w=Math.sqrt(s*s+t*t);if(w>1e-6){const h=w<pf*.5?1:Math.min(1,pf*.4/w);PX[i]-=s*h*wi;PY[i]-=t*h*wi;PX[j]+=s*h*wj;PY[j]+=t*h*wj}}
-   for(let i=0;i<n;i++)wand(i)}
-  for(let i=0;i<n;i++){const a=PX[i]-X[i],b=PY[i]-Y[i];/* fliegende Körner streuen, liegende rücken zusammen */W[i]+=((K[i]>1||still[i]?1:2.3)-W[i])*.12;if(a*a+b*b<.000225&&K[i]){U[i]=V[i]=0;still[i]=1;continue}still[i]=0;let u=a/dt,v=b/dt;const s=Math.sqrt(u*u+v*v);if(s>260){u*=260/s;v*=260/s}U[i]=u;V[i]=v;X[i]=PX[i];Y[i]=PY[i]}}
- function stelle(){for(let i=0;i<MAX;i++){const da=i<n,x=da?X[i]:-99,y=da?Y[i]:-99,w=W[i],b=da&&w<1.15;ort[2*i]=b?x:-99;ort[2*i+1]=b?y:-99;for(let k=0,e=2*(MAX+i*FL),f=2*i*FL;k<FL;k++,e+=2,f+=2){ort[e]=x+ab[f]*w;ort[e+1]=y+ab[f+1]*w}}}
- const S0=MAX*(FL+1);let zeig;const gl=cv.getContext('webgl',{antialias:false}),farb=()=>farben.flatMap(f=>[1,3,5].map(i=>parseInt(f.slice(i,i+2),16)/255));
- const streu=()=>{for(let i=0;i<ST;i++){const p=staub[i];ort[2*(S0+i)]=p?p.x:-99;ort[2*(S0+i)+1]=p?p.y:-99}};
- if(gl){const P=karte(gl,'attribute vec2 a,b;uniform vec3 c[6];uniform float q;varying vec4 f;void main(){vec2 w=abs(a-vec2(33,55));gl_Position=w.x>26.6||w.y>48.6?vec4(9,9,9,1):vec4(a.x/33.-1.,1.-a.y/55.,0,1);gl_PointSize=b.x*q;f=vec4(c[int(b.y+.5)],b.x);}','precision mediump float;varying vec4 f;void main(){if(f.a>1.&&length(gl_PointCoord-.5)>.5)discard;gl_FragColor=vec4(f.rgb,1);}');
-  P.puffer('b',2);gl.bufferData(gl.ARRAY_BUFFER,art,gl.STATIC_DRAW);P.puffer('a',2);gl.bufferData(gl.ARRAY_BUFFER,ort,gl.DYNAMIC_DRAW);gl.viewport(0,0,cv.width,cv.height);gl.uniform1f(P.u('q'),q);const c=P.u('c');
-  zeig=()=>{if(alt){stelle();alt=false}streu();gl.bufferSubData(gl.ARRAY_BUFFER,0,ort);gl.uniform3fv(c,farb());gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.POINTS,0,N)}}
- else{const c=cv.getContext('2d');zeig=()=>{if(alt){stelle();alt=false}streu();c.clearRect(0,0,cv.width,cv.height);for(let f=-1;f<6;f++){c.fillStyle=farben[Math.max(1,f)]||'#000';if(f>=0)c.fillStyle=farben[f];for(let i=f<0?0:MAX;i<(f<0?MAX:N);i+=f<0?1:3)if((f<0||art[2*i+1]===f)&&ort[2*i]>0){const s=art[2*i]*q*(f<0?1:1.6);c.fillRect(ort[2*i]*q-s/2,ort[2*i+1]*q-s/2,s,s)}}}}
- const rein=(x,y,v,w)=>{X[n]=PX[n]=x;Y[n]=PY[n]=y;U[n]=gx*v;V[n]=gy*v;W[n]=w;K[n]=still[n]=0;n++;schlaf=0};
- return{lage(a,b){gx=a;gy=b;const m=Math.hypot(a,b)*Math.hypot(sx,sy)||1;if(schlaf>=20&&n<=1460&&(a*sx+b*sy)/m<.9976)schlaf=0},farbe(f){farben=f},stand:()=>n,ruht:()=>schlaf>=20,zeig,
-  fuell(p){soll=Math.round(clamp(p,0,1)*1478);schlaf=0},
-  sofort(p){this.fuell(p);n=0;alt=true;staub=[];const h=d*.88,l=[];for(let y=y1-1.2,z=0;y>y0+1;y-=h,z++)for(let x=x0+.95+(z%2)*.979;x<x1-.9;x+=1.958){const[a,b]=ecke(x,y);if(x===a||y===b||Math.hypot(x-a,y-b)<=rk-.95)l.push([x,y,y-Math.abs(x-33)*(soll>1460?0:.27)])}/* in der Mitte etwas höher, wie unter einem Strahl */l.sort((a,b)=>b[2]-a[2]);for(const[x,y]of l.slice(0,soll)){rein(x,y,0,1);K[n-1]=2}/* liegt schon richtig, bis das Handy gekippt wird */schlaf=20;sx=gx;sy=gy},
-  weiter(s){const dt=1/120,offen=gy>.25&&n<1470;
-   while(n>soll){n--;schlaf=0;alt=true}/* viel Sand auf einmal kommt als breiter Schleier, damit er nichts auseinandersprengt */if(offen&&n<soll&&(rest+=s)>=5){rest=0;const b=clamp(Math.ceil((soll-n)/50),1,14);for(let k=0;k<b&&n<soll;k++)rein(33+(k-(b-1)/2)*2.3+(Math.random()-.5)*.3,9.5+Math.random()*.4,90,2)}
-   /* feiner Strahl: rieselt immer und verschwindet im Haufen */
-   if(offen)for(let k=s*3;k--&&staub.length<ST;)staub.push({x:33+(Math.random()-.5)*1.2,y:12+Math.random()*2,u:(Math.random()-.5)*2.6,v:32+Math.random()*28});
-   staub=staub.filter(p=>{p.u+=gx*Z*.55*s*dt;p.v+=gy*Z*.55*s*dt;p.x+=p.u*s*dt;p.y+=p.v*s*dt;if(p.x<x0+.5||p.x>x1-.5||p.y<y0||p.y>y1-.5)return false;const c=kopf[(p.x/C|0)+GX*(p.y/C|0)];return!(c>=0&&c<n&&still[c])});
-   if(schlaf>=20)return;alt=true;for(let k=0;k<s;k++)schritt(dt);let r=0;for(let i=0;i<n;i++)r+=still[i];/* liegt alles still oder ist das Handy voll, wird nicht weiter gerechnet */if(r>=n*.985||n>1460){if(++schlaf===20){sx=gx;sy=gy}}else schlaf=0}}}
+ const h=2.2,IH=1/h,NX=26,NY=46,GN=NX*NY,x0=6.6,y0=6.6,x1=59.4,y1=103.4,rk=8,DI=15,RUNDEN=14,Z=760,MU=.45,neu=(n=GN)=>new Float32Array(n),u=neu(),v=neu(),us=neu(),vs=neu(),wu=neu(),wv=neu(),mu=neu(),mv=neu(),ro=neu(),cap=neu(),b=neu(),P=neu(),T=neu(),N=neu(),dicht=neu(),fest=new Uint8Array(GN).fill(1);
+ const lx=x0-h,ly=y0-h,ecke=(x,y)=>[clamp(x,x0+rk,x1-rk),clamp(y,y0+rk,y1-rk)],innen=(x,y,r=0)=>{const[a,c]=ecke(x,y);return Math.hypot(x-a,y-c)<=rk-r&&x>=x0+r&&x<=x1-r&&y>=y0+r&&y<=y1-r};
+ /* Ruhelage aller Körner im vollen Handy, dicht und leicht verwackelt */
+ const a0=h/Math.sqrt(DI)*1.0746,voll=[];for(let y=y1-.25,k=0;y>y0+.2;y-=a0*.866,k++)for(let x=x0+.2+(k%2)*a0/2;x<x1-.15;x+=a0){const X=x+(Math.random()-.5)*.5,Y=y+(Math.random()-.5)*.5;if(innen(X,Y,.15))voll.push([X,Y])}
+ const MAX=voll.length+40,X=neu(MAX),Y=neu(MAX),U=neu(MAX),V=neu(MAX),D=neu(MAX),ton=[0,1,1,2,2,2,3,3,3,3,4,4,4,5],art=Uint8Array.from({length:MAX},()=>ton[Math.random()*14|0]),gr=Uint8Array.from({length:MAX},()=>Math.random()<.45?1:0);
+ const ort=(x,y,f,w)=>{const a=(x-lx)/h-.5,c=(y-ly)/h-.5,i=a|0,j=c|0,s=a-i,t=c-j,k=i+NX*j;f[k]+=(1-s)*(1-t)*w;f[k+1]+=s*(1-t)*w;f[k+NX]+=(1-s)*t*w;f[k+NX+1]+=s*t*w};
+ /* feines Raster: auf jedem Platz höchstens ein Korn, sonst weicht es auf den nächsten freien aus. So bleibt der Sand überall gleich dicht. */
+ const pl=h/Math.sqrt(DI*1.096),PX=Math.ceil(52.8/pl)+4,PY=Math.ceil(96.8/pl)+4,rand=new Uint8Array(PX*PY).fill(1),voll2=new Uint8Array(PX*PY),aus=[],frei=[];for(let j=2;j<PY-2;j++)for(let i=2;i<PX-2;i++)if(innen(x0+(i-1.5)*pl,y0+(j-1.5)*pl,.12)){rand[i+PX*j]=0;frei.push([x0+(i-1.5)*pl,y0+(j-1.5)*pl])}
+ for(const[x,y]of frei)ort(x,y,cap,voll.length/frei.length);for(let j=1;j<NY-1;j++)for(let i=1;i<NX-1;i++){const k=i+NX*j;if(cap[k]>.06*DI)fest[k]=0}
+ for(let k=NX;k<GN;k++){mu[k]=!fest[k]&&!fest[k-1]?1:0;mv[k]=!fest[k]&&!fest[k-NX]?1:0}
+ for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++)if(i||j)aus.push([i,j]);aus.sort((a,b)=>Math.hypot(...a)-Math.hypot(...b));
+ function verteile(){voll2.set(rand);for(let r=1;r>=0;r--)for(let i=0;i<n;i++){if(liegt[i]!==r)continue;const k=((X[i]-x0)/pl+2|0)+PX*((Y[i]-y0)/pl+2|0);if(!voll2[k]){voll2[k]=1;continue}
+   for(let z=0;z<24;z++){const e=aus[z<8?(z&4)+((z+i)&3):z],o=k+e[0]+PX*e[1];if(!voll2[o]){voll2[o]=1;X[i]+=e[0]*pl;Y[i]+=e[1]*pl;break}}}}
+ const liegt=new Uint8Array(MAX);let los=0,alter=0,starr=false,n=0,soll=0,gx=0,gy=1,schlaf=0,sx=0,sy=1,staub=[],zu=0,farbe=null;
+ const R=Math.min(q,3.6),BW=Math.round(66*R),BH=Math.round(110*R);cv.width=BW;cv.height=BH;const c2=cv.getContext('2d'),bild=c2.createImageData(BW,BH),px=new Uint32Array(bild.data.buffer);
+ function schritt(dt){
+  u.fill(0);v.fill(0);wu.fill(0);wv.fill(0);ro.fill(0);
+  for(let i=0;i<n;i++){/* erst bewegen, dann beschleunigen: der Druck gleicht die Schwerkraft danach aus */let x=X[i]+U[i]*dt,y=Y[i]+V[i]*dt;U[i]+=gx*Z*dt;V[i]+=gy*Z*dt;
+   x=x<x0+.15?x0+.15:x>x1-.15?x1-.15:x;y=y<y0+.15?y0+.15:y>y1-.15?y1-.15:y;if((x<x0+rk||x>x1-rk)&&(y<y0+rk||y>y1-rk)){const cx=x<33?x0+rk:x1-rk,cy=y<55?y0+rk:y1-rk,l=Math.hypot(x-cx,y-cy);if(l>rk-.15){x=cx+(x-cx)/l*(rk-.15);y=cy+(y-cy)/l*(rk-.15)}}X[i]=x;Y[i]=y;
+   /* Tempo und Menge auf die vier nächsten Stellen des Gitters verteilen */
+   const p=U[i],r=V[i],f=(x-lx)*IH,g=(y-ly)*IH,a=f|0,e=g|0,s=f-a,t=g-e,f2=f-.5,g2=g-.5,a2=f2|0,e2=g2|0,s2=f2-a2,t2=g2-e2;
+   let k=a+NX*e2,A=(1-s)*(1-t2),B=s*(1-t2),C=(1-s)*t2,E=s*t2;u[k]+=A*p;wu[k]+=A;u[k+1]+=B*p;wu[k+1]+=B;u[k+NX]+=C*p;wu[k+NX]+=C;u[k+NX+1]+=E*p;wu[k+NX+1]+=E;
+   k=a2+NX*e;A=(1-s2)*(1-t);B=s2*(1-t);C=(1-s2)*t;E=s2*t;v[k]+=A*r;wv[k]+=A;v[k+1]+=B*r;wv[k+1]+=B;v[k+NX]+=C*r;wv[k+NX]+=C;v[k+NX+1]+=E*r;wv[k+NX+1]+=E;
+   k=a2+NX*e2;ro[k]+=(1-s2)*(1-t2);ro[k+1]+=s2*(1-t2);ro[k+NX]+=(1-s2)*t2;ro[k+NX+1]+=s2*t2}
+  for(let k=0;k<GN;k++){u[k]=wu[k]>1e-4?u[k]/wu[k]*mu[k]:0;v[k]=wv[k]>1e-4?v[k]/wv[k]*mv[k]:0;us[k]=u[k];vs[k]=v[k];
+   if(fest[k])continue;const f=dicht[k]=ro[k]/cap[k];/* zwischen .9 und 1.06 gilt der Sand als dicht, damit er nicht atmet */b[k]=f>1.06?Math.min(.3*(f-1.06),.1)/dt*h:f<.9?(f-.9)/dt*h:0;if(f<.12)P[k]=N[k]=0}
+  /* Anfang: Druck und Reibung vom letzten Schritt */
+  for(let k=NX+1;k<GN-NX;k++)if(!fest[k]){const p=P[k]*=.95,s=N[k]*=.95;u[k]-=(p+s)*mu[k];u[k+1]+=(p+s)*mu[k+1];v[k]-=(p-s)*mv[k];v[k+NX]+=(p-s)*mv[k+NX]}
+  for(let k=NX+1;k<GN;k++){const t=T[k]*=.95;if(t){u[k]+=t*mu[k];u[k-NX]-=t*mu[k-NX];v[k]+=t*mv[k];v[k-1]-=t*mv[k-1]}}
+  for(let it=0;it<RUNDEN;it++){const vor=(it&1)===(gy>0?0:1);
+   for(let z=NX+1;z<GN-NX-1;z++){const k=vor?z:GN-1-z;if(fest[k]||ro[k]<.12*cap[k])continue;const A=mu[k],B=mu[k+1],C=mv[k],E=mv[k+NX],S=A+B+C+E;if(!S)continue;
+    let d=(b[k]-(u[k+1]-u[k]+v[k+NX]-v[k]))/S*1.5;const p=P[k]+d;if(p<0){d=-P[k];P[k]=0}else P[k]=p;u[k]-=d*A;u[k+1]+=d*B;v[k]-=d*C;v[k+NX]+=d*E;
+    const g=MU*P[k],s=N[k];let w=clamp(s-(u[k+1]-u[k]-v[k+NX]+v[k])/S,-g,g);N[k]=w;w-=s;if(w){u[k]-=w*A;u[k+1]+=w*B;v[k]+=w*C;v[k+NX]-=w*E}}
+   for(let z=NX+1;z<GN;z++){const k=vor?z:GN+NX-z;const A=mu[k],B=mu[k-NX],C=mv[k],E=mv[k-1],S=A+B+C+E;if(!S)continue;const o=fest[k]+fest[k-1]+fest[k-NX]+fest[k-NX-1],g=MU*(P[k]+P[k-1]+P[k-NX]+P[k-NX-1])/(4-o),s=T[k];if(!g&&!s)continue;let w=clamp(s-(u[k]-u[k-NX]+v[k]-v[k-1])/S,-g,g);T[k]=w;w-=s;if(w){u[k]+=w*A;u[k-NX]-=w*B;v[k]+=w*C;v[k-1]-=w*E}}}
+  los=0;const FL=.5,HA=((.15+Math.max(0,alter-1.2)*.25)*Z*Math.hypot(gx,gy)*dt)**2;
+  for(let i=0;i<n;i++){const f=(X[i]-lx)*IH,g=(Y[i]-ly)*IH,a=f|0,e=g|0,s=f-a,t=g-e,f2=f-.5,g2=g-.5,a2=f2|0,e2=g2|0,s2=f2-a2,t2=g2-e2;
+   let k=a+NX*e2,A=(1-s)*(1-t2),B=s*(1-t2),C=(1-s)*t2,E=s*t2,p=A*u[k]+B*u[k+1]+C*u[k+NX]+E*u[k+NX+1];const dp=p-A*us[k]-B*us[k+1]-C*us[k+NX]-E*us[k+NX+1];
+   k=a2+NX*e;A=(1-s2)*(1-t);B=s2*(1-t);C=(1-s2)*t;E=s2*t;let r=A*v[k]+B*v[k+1]+C*v[k+NX]+E*v[k+NX+1];const dr=r-A*vs[k]-B*vs[k+1]-C*vs[k+NX]-E*vs[k+NX+1],d=D[i]=dicht[a+NX*e];
+   p=p*(1-FL)+(U[i]+dp)*FL;r=r*(1-FL)+(V[i]+dr)*FL;const l=p*p+r*r;/* Haftreibung: was fast steht und aufliegt, bleibt liegen */if(l<HA&&d>.45){U[i]=V[i]=0;liegt[i]=1;continue}liegt[i]=0;los++;U[i]=p;V[i]=r}
+  }
+ let still=null;const punkt=(x,y,f,k)=>{const o=(x*R|0)+BW*(y*R|0);px[o]=f;if(R>2){px[o+1]=f;if(k){px[o+BW]=f;px[o+BW+1]=f}}};
+ const rein=(x,y,a,c)=>{X[n]=x;Y[n]=y;U[n]=a;V[n]=c;D[n]=liegt[n]=0;n++;schlaf=alter=0};
+ return{lage(a,c){gx=a;gy=c;/* ein volles Handy bleibt voll */if(starr){sx=a;sy=c}else if((a*sx+c*sy)/(Math.hypot(a,c)*Math.hypot(sx,sy)||1)<.9988){schlaf=alter=0;sx=a;sy=c}},farbe(f){farbe=f.map(f=>{const[r,g,b]=[1,3,5].map(i=>parseInt(f.slice(i,i+2),16));return(255<<24|b<<16|g<<8|r)>>>0});still=null},stand:()=>n,ruht:()=>schlaf>=20,
+  fuell(p){soll=Math.round(clamp(p,0,1)*voll.length);schlaf=alter=0;starr=false},
+  sofort(p){this.fuell(p);n=0;staub=[];P.fill(0);T.fill(0);N.fill(0);const l=voll.map(([x,y])=>[x,y,y-Math.abs(x-33)*(p>.98?0:.25)]).sort((a,b)=>b[2]-a[2]);for(const[x,y]of l.slice(0,soll)){rein(x,y,0,0);D[n-1]=1}verteile();starr=soll>voll.length*.985;schlaf=20;sx=gx;sy=gy;still=null},
+  weiter(s){const dt=s/120,offen=gy>.25&&(n<soll||soll<voll.length*.995);if(n>soll){/* von oben wegnehmen */const l=Array.from({length:n},(_,i)=>i).sort((a,b)=>X[a]*gx+Y[a]*gy-X[b]*gx-Y[b]*gy).slice(0,n-soll).sort((a,b)=>b-a);for(const i of l){n--;X[i]=X[n];Y[i]=Y[n];U[i]=U[n];V[i]=V[n];D[i]=D[n];liegt[i]=liegt[n]}schlaf=0}
+   if(offen&&n<soll){const f=clamp((soll-n)/170,1.2,20);zu+=f*s;const w=f*.45+.2;while(zu>=1&&n<soll){zu--;rein(33+(Math.random()-.5)*2*w,8+Math.random()*2,(Math.random()-.5)*3,70+Math.random()*20)}}
+   if(offen)for(let k=s*3;k--&&staub.length<260;)staub.push({x:33+(Math.random()-.5)*1.2,y:12+Math.random()*2,u:(Math.random()-.5)*2.6,v:32+Math.random()*28});
+   staub=staub.filter(p=>{p.u+=gx*Z*.65*dt;p.v+=gy*Z*.65*dt;p.x+=p.u*dt;p.y+=p.v*dt;if(p.x<x0+.5||p.x>x1-.5||p.y<y0||p.y>y1-.5)return false;const k=((p.x-lx)/h|0)+NX*((p.y-ly)/h|0);return ro[k]<.55*cap[k]});
+   if(schlaf>=20)return;alter+=dt;schritt(dt);verteile();if(los<25+n*.004||alter>5&&los<n*.06||n>voll.length*.985&&alter>4){if(++schlaf>=20){U.fill(0);V.fill(0);if(n>voll.length*.985)this.sofort(1)}}else schlaf=0},
+  zeig(){if(!farbe)return;if(schlaf>=20&&still)px.set(still);else{px.fill(0);const g=Math.max(2,Math.round(1.4*R)),hg=g>>1;for(let i=0;i<n;i++)if(D[i]>.5){const o=(X[i]*R|0)-hg+BW*((Y[i]*R|0)-hg),f=farbe[1];for(let b=0,z=o;b<g;b++,z+=BW)for(let a=0;a<g;a++)px[z+a]=f}
+   for(let i=0;i<n;i++)punkt(X[i],Y[i],farbe[art[i]],gr[i]);still=schlaf>=20?px.slice():null}
+   for(let i=0;i<staub.length;i++)punkt(staub[i].x,staub[i].y,farbe[art[i]],i&1);c2.putImageData(bild,0,0)}}}
 /* Bildtakt: feste Rechenschritte, damit nichts zittert. Kommt das Handy nicht mit, wird nur jedes zweite Bild gezeichnet. */
 function motor(was,cv,q,weg){const sim=(was==='was'?wasserglas:sanduhr)(cv,q);let uhr=0,vor=0,rest=0,last=0,nr=0,an=false,ruhig=false,still=0;cv.addEventListener('webglcontextlost',weg);
  const bild=t=>{uhr=0;if(!an||ruhig&&!still){vor=0;return}uhr=requestAnimationFrame(bild);if(t-vor<10||last>12&&nr++%2)return;const a=performance.now();rest=Math.min(rest+(vor?t-vor:17)/1000,.034);vor=t;const s=Math.floor(rest*120+.01);if(!s)return;rest-=s/120;sim.weiter(s);if(!ruhig||!--still)sim.zeig();last+=(performance.now()-a-last)*.05};
- return{nimm(m){if(m.g)sim.lage(...m.g);if(m.farbe!=null)sim.farbe(m.farbe);if(m.p!=null)sim[m.neu?'sofort':'fuell'](m.p);if('ruhig'in m)ruhig=m.ruhig;if('an'in m)an=m.an;if(m.p!=null||m.farbe!=null||'ruhig'in m)still=50;if(!uhr&&an)uhr=requestAnimationFrame(bild)}}}
+ return{nimm(m){if(m.g)sim.lage(...m.g);if(m.farbe!=null)sim.farbe(m.farbe);if('ruhig'in m)ruhig=m.ruhig;if(m.p!=null)sim[m.neu||ruhig?'sofort':'fuell'](m.p);if('an'in m)an=m.an;if(m.p!=null||m.farbe!=null||'ruhig'in m)still=50;if(!uhr&&an)uhr=requestAnimationFrame(bild)}}}
 
 /* Gerechnet wird nur, solange Glas oder Handy zu sehen sind, und in eigenen Prozessen, damit die Bedienung nie wartet. Wohin es fließt, sagt der Lagesensor der App oder des Browsers, ohne Sensor nach unten. */
 const GER=window.PlanerApp,LAB={},RUHIG=matchMedia('(prefers-reduced-motion:reduce)');
@@ -695,6 +754,7 @@ function draw(){
  const g=$('dlg'),q=ui.dlg,it=q&&(['search','schirm','zugriff'].includes(q.t)||q.t==='ex'&&!q.id||docs.get(q.id));if(q&&!it)ui.dlg=null;
  if(ui.dlg){morph(g,DL[q.t]({...it,id:q.id}),'dlg');if(!g.open)g.showModal()}else if(g.open)g.close();
  labor(teilchen());zielAnApp();
+ for(const v of document.querySelectorAll('.vl.mo'))if(v.dataset.n===undefined)zeig(v,-1);achsen();schichten();
 }
 /* Wasser: hell oder dunkel. Sand: Farben des Risses, über dem Ziel wird er in einer Stunde rot */
 function teilchen(){const G=stil(),M=stoff(G.ri,G.e)[1].slice().sort((a,b)=>lum(a)-lum(b)),z=num(T().sc,180),r=clamp((num(day(cur()).sc)-z)/60,0,1);return{was:G.d,sch:[M[0],misch(M[1],M[2],.5),...M.slice(2)].map((f,i)=>r>0?misch(f,['#5c0f0a','#8f1d12','#b92b1b','#d5412c','#ec7358','#ffc2ae'][i],.25+r*.75):f)}}
@@ -718,7 +778,9 @@ const A={
  sziel(e){const z=num(T().sc,180),v=+e.dataset.v;patch('settings',{t:{sc:clamp(v>0?Math.floor(z/15)*15+15:Math.ceil(z/15)*15-15,15,720)}})},serin(e){patch('settings',{erin:!!e.dataset.v});if(e.dataset.v)GER.erlaube(true)},serl(){GER.erlaube(true)},
  zugriff(){open('zugriff',null,{})},zgo(){GER.zugriff()},zinfo(){GER.appinfo()},verz(){go('ich');setTimeout(()=>document.querySelector('[data-k=ver]')?.scrollIntoView({block:'center'}),80)},
  search(){open('search',null,{});setTimeout(()=>$('sq')?.focus(),60)},dclose:close,retry(){setStat('');flushAll()},undo(){tst?.();$('toast').innerHTML=''},tclose(){$('toast').innerHTML=''},
- dprev(){ui.date=plus(cur(),-1)},dnext(){ui.date=plus(cur(),1)},dtoday(){ui.date=null},wprev(){ui.week=plus(wk(),-7)},wnext(){ui.week=plus(wk(),7)},wtoday(){ui.week=null},yprev(){ui.year=yr()-1},ynext(){ui.year=yr()+1},
+ dprev(){ui.date=plus(cur(),-1)},dnext(){ui.date=plus(cur(),1)},dtoday(){ui.date=null},wprev(){ui.week=plus(wk(),-7)},wnext(){ui.week=plus(wk(),7)},wtoday(){ui.week=null},yprev(){ui.year=yr()-1;ui.sm=null},ynext(){ui.year=yr()+1;ui.sm=null},
+ /* Monat antippen: Apps nur für ihn, noch einmal: wieder das ganze Jahr */
+ sm(e,ev){if(!e.dataset.p){ui.sm=null;return}if(!ev.detail)return;const p=JSON.parse(e.dataset.p)[naechster(e,ev.clientX,ev.clientY)];ui.sm=p&&p[4]!==ui.sm?p[4]:null},
  goday(e){ui.dlg=null;ui.date=e.dataset.v===today()?null:e.dataset.v;go('heute')},gogoal(e){ui.dlg=null;ui.year=+e.dataset.v;go('ziele')},go(){patch('settings',{});go('ich')},skip(){patch('settings',{});go('ich');setTimeout(()=>document.querySelector('[data-k=look]')?.scrollIntoView(),80)},
  done(e){const i=docs.get(e.dataset.id);if(i)patch(e.dataset.id,i.rep?{on:{[e.dataset.d]:!i.on?.[e.dataset.d]}}:{done:!i.done})},
  totoday(e){const i=docs.get(e.dataset.id),o=i.date;patch(e.dataset.id,{date:today()});toast(i.title+' ist jetzt heute dran',()=>patch(e.dataset.id,{date:o}))},
@@ -800,7 +862,7 @@ document.addEventListener('change',async e=>{if(e.target.dataset.i==='best')retu
 $('dlg').addEventListener('close',()=>{if(ui.dlg){ui.dlg=null;render()}});
 let maus=null;document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const v=e.target.closest?.('.vl');if(maus&&maus!==v)zeig(maus,-1);maus=v;if(v){const n=naechster(v,e.clientX,e.clientY);if(v.dataset.n!==String(n))zeig(v,n)}});
 document.addEventListener('click',e=>{if(!e.target.closest('.vl'))document.querySelectorAll('.vl').forEach(v=>zeig(v,-1))},true);
-document.addEventListener('keydown',e=>{const v=e.target.closest?.('.vl'),k={ArrowLeft:-1,ArrowRight:1}[e.key];if(!v||!k)return;e.preventDefault();const l=JSON.parse(v.dataset.p).length,n=v.dataset.n?+v.dataset.n+k:k<0?l-1:0;zeig(v,clamp(n,0,l-1))});
+document.addEventListener('keydown',e=>{const v=e.target.closest?.('.vl'),k={ArrowLeft:-1,ArrowRight:1}[e.key];if(!v||!k)return;e.preventDefault();if(v.dataset.a==='sm'){const P=JSON.parse(v.dataset.p),i=P.findIndex(p=>p[4]===ui.sm);ui.sm=P[i<0?k<0?P.length-1:0:clamp(i+k,0,P.length-1)][4];return render()}const l=JSON.parse(v.dataset.p).length,n=v.dataset.n?+v.dataset.n+k:k<0?l-1:0;zeig(v,clamp(n,0,l-1))});
 let drag=null;document.addEventListener('dragstart',e=>{drag=e.target.closest?.('[data-id][draggable]')?.dataset.id||null;if(drag)e.dataTransfer.setData('text/plain',drag)});
 document.addEventListener('dragover',e=>{const z=drag&&e.target.closest('[data-drop]');document.querySelectorAll('.over').forEach(x=>x!==z&&x.classList.remove('over'));if(z){e.preventDefault();z.classList.add('over')}});
 document.addEventListener('drop',e=>{const z=drag&&e.target.closest('[data-drop]');document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));if(!z)return;e.preventDefault();const id=drag,o=docs.get(id),d=z.dataset.drop==='none'?null:z.dataset.drop;drag=null;if(!o||o.date===d)return;patch(id,d?{date:d}:{date:null,time:'',end:''});toast(o.title+': '+(d?near(d):'ohne Datum'),()=>patch(id,{date:o.date,time:o.time||'',end:o.end||''}))});

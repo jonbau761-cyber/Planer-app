@@ -197,6 +197,12 @@ public class Planer extends Activity {
                 if (j != null) runOnUiThread(new Runnable() { @Override public void run() { if (!isDestroyed()) ruf("appNutzung", j); } });
             } }).start();
         }
+        /** Die Monate vor dem ersten gezählten Tag. Ruft appRueckblick auf. */
+        @JavascriptInterface public void rueckblick() {
+            new Thread(new Runnable() { @Override public void run() {
+                try { final String j = Nutzung.rueckblick(getApplicationContext()).toString(); runOnUiThread(new Runnable() { @Override public void run() { if (!isDestroyed()) ruf("appRueckblick", j); } }); } catch (org.json.JSONException | RuntimeException e) { /* morgen wieder */ }
+            } }).start();
+        }
         @JavascriptInterface public void zugriff() {
             if (!starte(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS, ich())) && !starte(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))) appinfo();
         }
