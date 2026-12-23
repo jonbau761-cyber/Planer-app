@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Mein Planer</title>
-<meta name="claude:search" content="Persönlicher Tages-, Wochen- und Jahresplaner auf Deutsch mit eigenem Bereich für Calisthenics. Man trägt Termine in normaler Sprache ein, hakt Gewohnheiten ab, verfolgt Schlaf, Wasser und Ziele, notiert Trainingssätze mit Zusatzgewicht, sieht Rekorde und arbeitet Skills wie Front Lever Schritt für Schritt ab. Karten wie gebrochener Marmor, die Fugen und Fortschrittsleisten sind goldene Risse. Hell und dunkel, mit wählbarem Gestein und Rissen aus Gold, Silber, Lava oder Eis. Auch bekannt als Life Planner, Habit Tracker oder Trainingstagebuch.">
+<meta name="claude:search" content="Persönlicher Tages-, Wochen- und Jahresplaner auf Deutsch mit eigenem Bereich für Calisthenics. Man trägt Termine in normaler Sprache ein, hakt Gewohnheiten ab, verfolgt Schlaf, Wasser und Ziele, notiert Trainingssätze mit Zusatzgewicht, sieht Rekorde und arbeitet Skills wie Front Lever Schritt für Schritt ab. Flächen aus Marmor mit goldenen Rissen, abgerundete Karten mit feinen Linien, Fortschrittsleisten als goldene Risse. Hell und dunkel, mit wählbarem Gestein und Rissen aus Gold, Silber, Lava oder Eis. Auch bekannt als Life Planner, Habit Tracker oder Trainingstagebuch.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light;--bg:#dcd9d4;--card:#f0eeea;--ink:#1c1a17;--acc:#8f5600;--on-acc:#fff;--r:16px;--rm:#c8952b;--ader:linear-gradient(#c8952b,#c8952b);--gl:0 0 #0000;--ein:#ffffffb0;
+:root{color-scheme:light;--bg:#dcd9d4;--card:#f0eeea;--ink:#1c1a17;--acc:#8f5600;--on-acc:#fff;--r:24px;--rm:#c8952b;--rand:color-mix(in srgb,var(--rm) 60%,transparent);--ader:linear-gradient(#c8952b,#c8952b);--ein:#ffffffb0;
 --tint:#e3ded6;--line:color-mix(in srgb,var(--ink) 20%,transparent);--soft:color-mix(in srgb,var(--ink) 76%,transparent);
 --head:Cinzel,"Trajan Pro",Georgia,serif;--zahl:Figtree,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -42,7 +42,7 @@ nav{display:flex;gap:2px}
 nav a{color:var(--soft);text-decoration:none;font-weight:600;min-height:44px;padding:6px 14px;border-radius:99px;display:flex;align-items:center;gap:7px}
 nav a:hover{color:var(--ink);background:var(--tint)}
 nav a[aria-current]{color:var(--ink);background:color-mix(in srgb,var(--acc) 20%,transparent)}nav a[aria-current] svg{color:var(--acc)}
-.top,.hd{text-shadow:0 0 4px var(--bg),0 0 9px var(--bg),0 0 14px var(--bg)}.hd h1{text-shadow:inherit}input[type=range]{box-shadow:none}button,input,textarea,select,.wd7 *,.chip,nav{text-shadow:none}.hd{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px 30px;padding-block:14px 26px;align-items:center}
+.top,.hd{text-shadow:0 0 4px var(--bg),0 0 9px var(--bg),0 0 14px var(--bg)}.hd h1{text-shadow:inherit}input[type=range]{box-shadow:none}button,input,textarea,select,.btn,.wd7 *,.chip,nav{text-shadow:none}.hd{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px 30px;padding-block:14px 26px;align-items:center}
 .ti{display:grid;gap:8px;align-content:start}.ti .fx{margin-left:-10px}.sub{font-weight:600;color:var(--soft)}
 .ring{grid-column:2;grid-row:1/3;width:clamp(150px,16vw,184px)}.ring svg{display:block;width:100%}.kr{fill:none;stroke-linejoin:round}.kr path{transition:stroke-dasharray .8s cubic-bezier(.3,.7,.3,1),opacity .5s}.kr .f{stroke:url(#ader)}.kr .leer{stroke:var(--ink);opacity:.34}
 .ring text{fill:var(--ink);text-anchor:middle;font:600 21px var(--zahl)}.ring .n{font-size:8.5px;fill:var(--soft)}
@@ -56,7 +56,7 @@ nav a[aria-current]{color:var(--ink);background:color-mix(in srgb,var(--acc) 20%
 #main{padding-bottom:72px;display:grid;gap:14px}
 #main>div{display:grid;gap:14px}
 body::before{content:"";position:fixed;inset:0;height:100lvh;z-index:-1;background-repeat:no-repeat,repeat,repeat}
-.card{position:relative;isolation:isolate;text-shadow:0 0 3px var(--card),0 0 6px var(--card),0 0 9px var(--card);border-radius:var(--r);box-shadow:0 7px 16px -9px rgb(0 0 0/.5),var(--gl);padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.card{position:relative;isolation:isolate;text-shadow:0 0 3px var(--card),0 0 6px var(--card),0 0 9px var(--card);border-radius:var(--r);box-shadow:0 8px 22px -14px rgb(0 0 0/.45);padding:18px 20px;display:flex;flex-direction:column;gap:12px}
 .row{display:flex;flex-wrap:wrap;gap:14px}.row:empty{display:none}.card>.fx:first-child .ib:last-child{margin-right:-12px}
 .row>.card{flex:var(--g,1) 1 var(--b,280px)}
 .add{padding:10px;gap:6px}.add form{display:flex;gap:8px}.add input{background:none;box-shadow:none;font-size:18px;font-weight:500;min-height:48px}
@@ -87,7 +87,7 @@ body::before{content:"";position:fixed;inset:0;height:100lvh;z-index:-1;backgrou
 .free{display:flex;flex-wrap:wrap;gap:10px}.free>button{flex:1 1 120px;text-align:left;background:var(--tint);border-radius:calc(var(--r)*.7);padding:12px 14px}.free .big{font-size:38px;display:block}
 /* Woche */
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
-.day{padding:12px 12px 10px;gap:4px;min-height:290px}.day.today::before{background:var(--acc)}
+.day{padding:12px 12px 10px;gap:4px;min-height:290px}.day.today::after{border:2px solid var(--acc)}
 .day.over{outline:3px dashed var(--acc)}.day>header{display:flex;align-items:baseline;gap:6px;width:100%}
 .day header button{text-align:left;min-height:40px;font-weight:600}.day header .big{margin-right:5px;font-size:27px}
 .day .item .tt{font-size:15px;padding-block:11px;hyphens:auto}.day .tick{width:34px}.day .mini{margin-top:auto;padding-top:6px}.day .mini input{font-size:16px;padding-inline:10px}
@@ -116,12 +116,12 @@ input[type=color]{padding:3px;width:44px}
 .hr{border-top:1px solid var(--line);padding-top:12px}
 summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}summary::before{content:"+";font-size:22px;width:22px}details[open]>summary::before{content:"–"}
 pre{white-space:pre-wrap;background:var(--tint);padding:14px;border-radius:12px;font:14px/1.5 Figtree,sans-serif;margin:0 0 10px;max-height:240px;overflow:auto}
-dialog{border:3px solid;border-image:var(--ader) 1;background-color:var(--card);color:var(--ink);padding:22px;width:min(480px,calc(100vw - 32px));max-height:88vh;overflow:auto}
+dialog{border:1px solid var(--rand);background-color:var(--card);color:var(--ink);padding:22px;width:min(480px,calc(100vw - 32px));max-height:88vh;overflow:auto}
 dialog::backdrop{background:#0009}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--card);border-radius:99px;padding:6px 8px 6px 20px;font-weight:600;font-size:15px;display:flex;gap:8px;align-items:center;z-index:30;width:max-content;max-width:calc(100vw - 24px);box-shadow:0 0 0 2px var(--card)}
 .toast button{flex:none;min-height:40px;padding:4px 14px;border-radius:99px;background:color-mix(in srgb,var(--card) 20%,transparent);font-weight:700}
 /* Sport */
-.seg{display:flex;gap:4px;background:color-mix(in srgb,var(--card) 82%,transparent);box-shadow:0 0 0 1.5px var(--rm);border-radius:99px;padding:4px;width:fit-content;max-width:100%}.seg button{min-height:44px;padding:6px 18px;border-radius:99px;font-weight:600;color:var(--soft)}.seg button[aria-pressed=true]{background:var(--acc);color:var(--on-acc)}
+.seg{display:flex;gap:4px;background:color-mix(in srgb,var(--card) 82%,transparent);box-shadow:inset 0 0 0 1px var(--rand);border-radius:99px;padding:4px;width:fit-content;max-width:100%}.seg button{min-height:44px;padding:6px 18px;border-radius:99px;font-weight:600;color:var(--soft)}.seg button[aria-pressed=true]{background:var(--acc);color:var(--on-acc)}
 .stp{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:6px}.stp .btn{padding:0;min-height:52px}.stp input{text-align:center;font:600 24px var(--zahl);min-height:52px;padding:4px;appearance:textfield;-moz-appearance:textfield}.stp input::-webkit-inner-spin-button{appearance:none;margin:0}
 .eg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
 .set{min-height:44px;padding:6px 14px;border-radius:12px;background:var(--tint);font-weight:600;font-variant-numeric:tabular-nums;display:inline-flex;gap:7px;align-items:center}.set svg{width:16px;height:16px;color:var(--acc)}
@@ -137,12 +137,13 @@ dialog::backdrop{background:#0009}
 @media(min-width:1000px){.day .tt b{display:block}}
 @media(max-width:999px){.week{grid-template-columns:minmax(0,1fr)}.day{min-height:0;display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:12px;row-gap:0;grid-template-rows:auto auto;padding:12px 16px}.day>header{grid-row:1/3;align-self:start;display:grid;gap:2px}.day header .big{display:block;margin-bottom:3px}.day .mini{grid-column:2;padding:0}.day .items{grid-column:2}}
 @media(max-width:759px){
-nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background-color:var(--card);padding:9px 6px 8px;gap:2px;box-shadow:0 -6px 14px -8px rgb(0 0 0/.45)}nav::before{content:"";position:absolute;left:0;right:0;top:-11px;height:22px;background:left center/1400px 22px no-repeat;pointer-events:none}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background-color:var(--card);padding:7px 8px 8px;gap:2px;border:1px solid var(--rand);border-width:1px 0 0;border-radius:var(--r) var(--r) 0 0;box-shadow:0 -8px 22px -14px rgb(0 0 0/.45)}
 nav a{flex:1;flex-direction:column;gap:2px;font-size:13px;padding:5px 0;border-radius:12px;justify-content:center}
 #main{padding-bottom:110px}.toast{left:12px;right:12px;bottom:88px;width:auto;transform:none;justify-content:space-between;border-radius:20px}
 .hd{grid-template-columns:minmax(0,1fr) auto;gap:14px;padding-block:6px 18px}.ring{grid-row:1;width:122px}.ring .n{font-size:11px}.wheel text{font-size:17px}.focus{grid-column:1/-1}.leg{grid-column:1/-1;grid-row:auto;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px}.leg b{padding-left:0;margin:0}.hd>.wd7{grid-column:1/-1;justify-self:start}h1{font-size:25px}h2{font-size:17px}
 .card{padding:16px}.add{padding:8px}.wheel{grid-template-columns:minmax(0,1fr);gap:12px}.focus{max-width:none}
 .row>.track{--b:140px!important}.track{padding:14px}.track h2{font-size:15px;gap:6px}.track .big{font-size:26px}.track .btn{padding-inline:8px}}
+@supports(corner-shape:squircle){.card,.card::after,dialog,nav,.btn,.look,.look i,input,select,textarea,.pri{corner-shape:superellipse(1.4)}.card,dialog{border-radius:calc(var(--r)*1.25)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <style id="stein"></style>
@@ -410,7 +411,7 @@ V.ich=()=>{
  <h3>Gestein, ${G.d?'dunkel':'hell'}</h3><div class="wahl looks">${Object.entries(STEIN).filter(([,l])=>l[1]===+G.d).map(([k,l])=>`<button class="look" data-a="stil" data-n="s${G.k}" data-v="${k}" aria-pressed="${G.st===k}"><i class="t-${k}"></i>${l[0]}</button>`).join('')}</div>
  <h3>Risse</h3><div class="wahl looks">${Object.entries(RISS).map(([k,l])=>`<button class="look" data-a="stil" data-n="r${G.k}" data-v="${k}" aria-pressed="${G.ri===k}"><i class="rs r-${k}"></i>${l[0]}</button>`).join('')}</div>${G.ri==='eigen'?`<label class="c" for="rfarbe"><input type="color" id="rfarbe" data-i="stilc" data-n="e${G.k}" value="${G.e}">Farbe der Risse</label>`:''}
  <h3>Form der Risse</h3><div class="seg" role="group" aria-label="Form der Risse">${Object.entries(FORM_R).map(([k,l])=>`<button data-a="stil" data-n="fo" data-v="${k}" aria-pressed="${G.fo===k}">${l[0]}</button>`).join('')}</div>
- <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))"><label for="rbreit">Breite der Risse<input type="range" id="rbreit" min="0.5" max="2" step="0.1" value="${G.b}" data-i="breit"></label><label for="rad">Abgeschlagene Ecken<input type="range" id="rad" min="0" max="28" value="${clamp(num(s.rad,16),0,28)}" data-i="rad"></label></div>
+ <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))"><label for="rbreit">Breite der Risse<input type="range" id="rbreit" min="0.5" max="2" step="0.1" value="${G.b}" data-i="breit"></label><label for="rad">Runde Ecken<input type="range" id="rad" min="0" max="36" value="${clamp(num(s.rad,24),0,36)}" data-i="rad"></label></div>
  <details><summary>Farbe je Bereich</summary><div class="cols" style="grid-template-columns:repeat(auto-fill,minmax(145px,1fr))">${Object.entries(AR).map(([k,l])=>`<label class="c" for="c-${k}"><input type="color" id="c-${k}" data-i="color" data-n="${k}" value="${akz(k)}">${l[0]}</label>`).join('')}</div></details>${low.length?`<p><strong>Auf diesem Stein schlecht zu sehen:</strong> ${low.map(k=>AR[k][0]).join(', ')}.</p>`:''}<button class="btn" style="align-self:start" data-a="lookreset">Zurücksetzen</button>`)
  +`<div class="two" data-k="two">${card('tar','Deine Tageswerte',`<label for="name">Dein Name<input id="name" data-i="name" value="${esc(s.name)}" autocomplete="given-name"></label><div class="cols" style="grid-template-columns:1fr 1fr">${nf('w','Wasser, Gläser',1,20)}${nf('sl','Schlaf, Stunden',4,12,.5)}${nf('mv','Bewegung, Minuten',5,300,5)}${nf('pg','Lesen, Seiten',1,200)}${nf('tr','Training, Tage pro Woche',1,7)}</div>`)}
  ${card('cards','Karten auf „Heute“',`<div class="chips">${Object.entries(CARDS).map(([k,l])=>`<button class="chip" data-a="cardtog" data-v="${k}" aria-pressed="${shown(k)}">${l}</button>`).join('')}</div><p class="soft sm">Ausgeblendete Karten zählen nicht für den Tagesring.</p>`)}</div>`
@@ -465,33 +466,27 @@ function leiste(F,b){const w=wuerfel(11),o={f:'',k:''},L=[],M=[],K=[];let y=11;f
 const kreise={};
 function kreis(p,seed=5){const G=stil(),F=FORM_R[G.fo],M=stoff(G.ri,G.e),key=G.fo+seed,b=G.b*F[5];const K=kreise[key]||=(()=>{const w=wuerfel(seed*97),n=Math.round(620/F[1]),a=[],c=[],z=[];for(let i=0;i<=n;i++){const t=i/n*2*Math.PI,j=i%n?1:0,r=43+(w()-.5)*F[2]*8*j,q=r+(w()-.5)*2.4*j;a.push(z1(50+r*Math.sin(t))+' '+z1(50-r*Math.cos(t)));c.push(z1(50+q*Math.sin(t))+' '+z1(50-q*Math.cos(t)));if(i>1&&i<n-1&&w()<F[4]*1.15){let g='M'+a.at(-1),h=t+(w()<.6?-1:1)*(1.1+w()*.5)*(w()<.5?1:-1),x=50+r*Math.sin(t),y=50-r*Math.cos(t);for(let k=0;k<3;k++){h+=(w()-.5)*.9;x+=Math.cos(h)*2.3;y+=Math.sin(h)*2.3;g+='L'+z1(x)+' '+z1(y)}z.push([i/n,g])}}return{a:'M'+a.join('L'),c:'M'+c.join('L'),z}})(),v=clamp(p,0,1)*100,dash=`pathLength="100" stroke-dasharray="${v} 200"`;
  return`<g class="kr"><path class="leer" d="${K.a}" stroke-width="1.2"/>${K.z.map(([t,g])=>`<path class="leer" d="${g}" stroke-width=".7"/>`).join('')}${v?`${M[4]?`<path d="${K.a}" ${dash} stroke="${M[4]}" stroke-width="${8*b}" opacity=".16"/>`:''}${K.z.map(([t,g])=>`<path class="f" d="${g}" stroke-width="${1.5*b}" opacity="${t*100<v?1:0}"/>`).join('')}<path class="f" d="${K.a}" ${dash} stroke-width="${3.1*b}"/><path class="f" d="${K.c}" ${dash} stroke-width="${2*b}"/><path d="${K.a}" ${dash} stroke="${M[3]||'#fff'}" stroke-width="${M[3]?.9*b:.5}" opacity="${M[3]?.9:.45}"/>`:''}</g>`}
-/* Bruchkante einer Karte: gleiche Ecken, i Pixel weiter innen, dadurch bleibt außen eine ungleich breite Fuge. */
-function kante(seed,i,j){const w=wuerfel(seed),e=v=>`calc(var(--r)*${(v*(.85+w()*.3)).toFixed(2)} + ${z1(i)}px)`,f=v=>`calc(100% - var(--r)*${(v*(.85+w()*.3)).toFixed(2)} - ${z1(i)}px)`,u=()=>z1(i+w()*j)+'px',U=()=>`calc(100% - ${z1(i+w()*j)}px)`,q=wuerfel(seed+9),x=q()*20+28,y=q()*18+32;
- return`polygon(${[[u(),e(.95)],[e(.26),e(.28)],[e(1),u()],[x+'%',u()],[x+3+'%',u()],[x+34+'%',u()],[f(.95),u()],[f(.27),e(.24)],[U(),e(1)],[U(),y+'%'],[U(),y+4+'%'],[U(),f(1)],[f(.25),f(.28)],[f(1),U()],[98-x+'%',U()],[94-x+'%',U()],[e(1),U()],[e(.28),f(.25)],[u(),f(.95)],[u(),98-y+'%'],[u(),93-y+'%']].map(v=>v.join(' ')).join(',')})`}
 let steinAlt='',breite=0,hoehe=0;
 function paint(){const G=stil(),st=document.documentElement.style,a=VA[ui.view]||ui.view,M=stoff(G.ri,G.e),F=FORM_R[G.fo],b=G.b;
  if(breite!==innerWidth||innerHeight>hoehe+60){breite=innerWidth;hoehe=innerHeight}
- st.colorScheme=G.d?'dark':'light';st.setProperty('--r',clamp(num(S().rad,16),0,28)+'px');
+ st.colorScheme=G.d?'dark':'light';st.setProperty('--r',clamp(num(S().rad,24),0,36)+'px');
  for(const k in AR){const c=akz(k);st.setProperty('--a-'+k,c);st.setProperty('--o-'+k,con(c,'#101214')>=con(c,'#ffffff')?'#101214':'#ffffff')}
  st.setProperty('--acc',`var(--a-${a})`);st.setProperty('--on-acc',`var(--o-${a})`);
  const key=[G.st,G.ri,G.e,G.fo,b,breite,hoehe].join();if(key===steinAlt)return;steinAlt=key;
  st.setProperty('--bg',G.bg);st.setProperty('--tint',misch(G.card,G.d?'#ffffff':'#6d5434',G.d?.12:.13)+'e0');st.setProperty('--card',G.card);st.setProperty('--ink',G.d?'#f4f1eb':'#1c1a17');st.setProperty('--ein',G.d?'#000000a0':'#ffffffb0');st.setProperty('--rm',M[2]);
- st.setProperty('--ader',`repeating-linear-gradient(118deg,${[...M[1],M[1][0]].map((c,i)=>c+' '+i*34+'px').join(',')})`);st.setProperty('--fuell',`linear-gradient(170deg,${M[1][2]},${M[1][4]} 25%,${M[1][1]} 70%,${M[1][3]})`);st.setProperty('--gl',M[4]?`0 0 ${12*b}px -1px ${M[4]}${G.d?'99':'70'}`:'0 0 #0000');
+ st.setProperty('--ader',`repeating-linear-gradient(118deg,${[...M[1],M[1][0]].map((c,i)=>c+' '+i*34+'px').join(',')})`);st.setProperty('--fuell',`linear-gradient(170deg,${M[1][2]},${M[1][4]} 25%,${M[1][1]} 70%,${M[1][3]})`);
  $('defs').innerHTML=`<linearGradient id="ader" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="26" y2="17" spreadMethod="reflect">${stufen(M[1])}</linearGradient>`;
  const W=breite,H=Math.max(hoehe,600),B=b*F[5],neu=()=>({f:'',k:''}),bild=(w,h,z,m=M)=>{const o=neu();for(const[s,x,y,v,l,q,g=0,u=0]of z)spur(wuerfel(s),x,y,v,l,q*B,F,o,g,u);return rissbild(w,h,o,m,G.d,B)};
  const seite=bild(W,H,W<760?[[5,W*.36,-6,1.02,330,4.6,2],[29,W*.36+22,30,.12,120,2.2,1],[8,W+6,H*.6,2.75,W*.8,4.5],[21,-6,H*.55,.35,W*.9,5],[34,W*.72,H+6,-2,H*.4,5]]:[[5,W*.452,-6,1.32,400,6,1,1],[8,W+6,H*.5,2.75,700,5],[21,-6,H*.45,.35,820,5],[34,W*.72,H+6,-2,H*.4,5]]),ecke=[bild(460,420,[[41,464,86,2.72,120,3.2]]),bild(460,420,[[57,372,424,-.8,118,3.2],[58,464,330,2.9,64,2.2]]),bild(460,420,[[63,464,352,-2.75,122,3.2]]),bild(460,420,[[77,424,-4,2,104,3.2]])],ort=['right top','right bottom','right bottom','right top'],l=leiste(F,b),bildSt='var(--stein)',ah=v=>Math.round(v*255).toString(16).padStart(2,'0'),schl=(G.d?'#000000':'#ffffff')+ah(G.vk),sv=G.vf+ah(G.vs);
  const leer=url(`<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="22" fill="none" stroke-linejoin="round"><path d="${l.k}" stroke="${G.d?'#ffffff':'#ffffff'}" stroke-width="1.6" opacity="${G.d?.13:.9}" transform="translate(0 1.3)"/><path d="${l.k}" stroke="${G.d?'#000000':'#3b332a'}" stroke-width="1.9" opacity="${G.d?.85:.55}"/></svg>`);
- const i1=1.1+1.5*b;
  $('stein').textContent=`:root{--stein:url(${STEIN[G.st][3]})}
 body::before{background-image:${seite},linear-gradient(${sv},${sv}),${bildSt};background-size:100% ${H}px,auto,620px}
-.card::before,.card::after{content:"";position:absolute;inset:0;z-index:-1}.card::before{background:var(--ader)}
-.card::after{background-repeat:no-repeat,repeat,repeat;background-size:460px 420px,auto,560px}
-${[0,1,2,3].map(n=>`.card:nth-child(4n+${n+1})::before{clip-path:${kante(n*7+1,0,1)}}.card:nth-child(4n+${n+1})::after{clip-path:${kante(n*7+1,i1,1.7*b)};background-image:${ecke[n]},linear-gradient(${schl},${schl}),${bildSt};background-position:${ort[n]},0 0,${n*170+40}px ${n*230+90}px}`).join('\n')}
+.card::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;border:1px solid var(--rand);background-origin:border-box;background-repeat:no-repeat,repeat,repeat;background-size:460px 420px,auto,560px}
+${[0,1,2,3].map(n=>`.card:nth-child(4n+${n+1})::after{background-image:${ecke[n]},linear-gradient(${schl},${schl}),${bildSt};background-position:${ort[n]},0 0,${n*170+40}px ${n*230+90}px}`).join('\n')}
 ${[1,2,3].map(n=>`.row:nth-child(4n+${n}) .card::after,.goals:nth-child(4n+${n}) .card::after{background-position:${ort[(n+1)%4]},0 0,${n*210}px ${n*130}px}`).join('')}
-.day.today:nth-child(n)::after{clip-path:${kante(3,i1+1.6,1)}}
 dialog{background-image:linear-gradient(${schl},${schl}),${bildSt};background-size:auto,560px}
 @media(max-width:759px){nav{background-image:linear-gradient(${schl},${schl}),${bildSt};background-size:auto,560px}}
-.bar{background-image:${leer}}.bar i,nav::before{background-image:${rissbild(1400,22,l,M,G.d,b)}}
+.bar{background-image:${leer}}.bar i{background-image:${rissbild(1400,22,l,M,G.d,b)}}
 ${Object.keys(STEIN).filter(k=>STEIN[k][1]===+G.d).map(k=>`.t-${k}{background-image:url(${STEIN[k][3]})}`).join('')}
 ${Object.keys(RISS).map(k=>{const m=stoff(k,G.e),o=neu();spur(wuerfel(19),-2,16,.2,150,4.6*B,[0,8,F[2],F[3],F[4]*1.3],o);return`.r-${k}{background-image:${rissbild(130,60,o,m,G.d,.7)},${bildSt}}`}).join('')}`}
 
@@ -548,7 +543,7 @@ const A={
  gdel(e){const g=docs.get(e.dataset.id);patch(e.dataset.id,{steps:g.steps.filter((_,k)=>k!==+e.dataset.n)});toast('Schritt gelöscht',()=>patch(e.dataset.id,{steps:g.steps}))},
  goalfor(e){const id='g-'+rid(),a=e.dataset.v;put(id,{title:'Neues Ziel: '+a,area:a,year:yr(),steps:[],at:Date.now()});scrollTo(0,0);open('goal',id,{'e-title':'','e-area':a})},
  wheel(e,ev){const b=e.getBoundingClientRect(),x=(ev.clientX-b.left)/b.width*440-220,y=(ev.clientY-b.top)/b.height*360-180,r=Math.hypot(x,y);if(r>145)return;const a=(Math.atan2(x,-y)+2*Math.PI)%(2*Math.PI);wheelSet(AREAS[Math.floor(a/(Math.PI/4))%8],clamp(Math.ceil(r/13.2),1,10))},
- stil(e){patch('settings',{stil:{[e.dataset.n]:e.dataset.v}})},lookreset(){patch('settings',{stil:{m:'hell',sh:'',sd:'',rh:'',rd:'',eh:'',ed:'',fo:'',b:1},rad:16,ac:Object.fromEntries(Object.keys(AR).map(k=>[k,'']))})},
+ stil(e){patch('settings',{stil:{[e.dataset.n]:e.dataset.v}})},lookreset(){patch('settings',{stil:{m:'hell',sh:'',sd:'',rh:'',rd:'',eh:'',ed:'',fo:'',b:1},rad:24,ac:Object.fromEntries(Object.keys(AR).map(k=>[k,'']))})},
  sp(e){ui.sp=e.dataset.v},goSp(e){ui.dlg=null;ui.sp=e.dataset.v;go('sport')},mehr(){ui.mehr+=20},
  train(e){const d=e.dataset.v;ui.dlg=null;ui.td=d>=today()?null:d;ui.sp='training';go('sport')},
  ex(e){ui.ex=e.dataset.id;prefill(curEx())},exGo(e){ui.dlg=null;ui.ex=e.dataset.id;ui.sp='training';prefill(curEx());go('sport')},exPre(e){const x=EXS[+e.dataset.v];addEx(x[0],x[1],x[2])},

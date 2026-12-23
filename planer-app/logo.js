@@ -1,0 +1,20 @@
+// Zeichnet das App-Symbol: Marmor mit einem goldenen Riss, der einen Haken bildet.
+// Aufruf: node planer-app/logo.js   Braucht node mit Playwright. Schreibt nach res/ und download/logo.png.
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),R=__dirname+'/res/';
+const stein=JSON.parse(fs.readFileSync(__dirname+'/../planer/index.html','utf8').match(/^const STEIN=(.*?);?$/m)[1]).carrara[3];
+let s=20;const w=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},z=n=>n.toFixed(2);
+// Stützpunkte in 108er Einheiten: x, y, Breite. Dick ist nur der Haken.
+const zug=(P,unruhe,n)=>{const L=[],M=[];for(let i=0;i<P.length-1;i++){const[a,b,c]=P[i],[d,e,f]=P[i+1],k=Math.max(1,Math.round(Math.hypot(d-a,e-b)/n)),h=Math.atan2(e-b,d-a);for(let j=i?0:0;j<k+(i===P.length-2);j++){const t=j/k,v=j&&t<1?(w()-.5)*unruhe:0,b2=(c+(f-c)*t)*(j&&t<1?.9+w()*.2:1)/2,x=a+(d-a)*t-Math.sin(h)*v,y=b+(e-b)*t+Math.cos(h)*v;
+ const g=j===0&&i?(()=>{const p=P[i-1],q=Math.atan2(b-p[1],a-p[0]);let r=h-q;r=Math.atan2(Math.sin(r),Math.cos(r));return[q+r/2,1/Math.max(.45,Math.cos(r/2))]})():[h,1];
+ L.push(z(x-Math.sin(g[0])*b2*g[1])+' '+z(y+Math.cos(g[0])*b2*g[1]));M.unshift(z(x+Math.sin(g[0])*b2*g[1])+' '+z(y-Math.cos(g[0])*b2*g[1]))}}return'M'+L.join('L')+'L'+M.join('L')+'Z'};
+const haken=zug([[-2,41,.9],[20,46.5,1],[35,51.500,1.5],[38,53.500,5.6],[49.500,65.500,7.4],[70.500,39.500,6],[73.500,35.500,1.9],[88,23,1.2],[110,10,.8]],1,6);
+const aeste=[[[49.500,67,2],[53,79,1.2],[49.500,91,1],[52,110,.6]],[[61,53,1.8],[73,57.500,1.1],[84,56,.7],[94,62,.3]],[[80,31,1.4],[79,21,.9],[84,12,.3]],[[24,47,1.2],[21,57,.8],[25,67,.3]],[[52,78,1.2],[63,85,.7],[67,94,.2]]].map(a=>zug(a,1.1,6)).join('');
+const gold=['#b27a18','#e0ad3c','#fff1bd','#d59c28','#f5d271','#b98322'],stops=gold.map((c,i)=>`<stop offset="${i/5}" stop-color="${c}"/>`).join('');
+const svg=(innen,x='0 0 108 108')=>`<svg xmlns="http://www.w3.org/2000/svg" width="432" height="432" viewBox="${x}" style="display:block"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="34" y1="40" x2="66" y2="62" spreadMethod="reflect">${stops}</linearGradient><radialGradient id="l" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#5d5347" stop-opacity=".34"/></radialGradient></defs>${innen}</svg>`;
+const hinten=`<image href="${stein}" x="-46" y="-30" width="190" height="190"/><rect width="108" height="108" fill="url(#l)"/>`,riss=`<g><path d="${aeste}${haken}" fill="#2e2010" opacity=".5" transform="translate(.7 1.1)"/><path d="${aeste}" fill="url(#g)"/><path d="${haken}" fill="url(#g)" stroke="#8a5a12" stroke-width=".45"/><path d="M39.500 52.300L49.700 62.700L69.300 38.600" fill="none" stroke="#fffbe6" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/></g>`;
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:432,height:432}});const bild=async(html,f,o={})=>{await p.setContent(`<body style="margin:0;background:transparent">${html}</body>`);await p.waitForTimeout(150);fs.mkdirSync(path.dirname(f),{recursive:true});await p.screenshot({path:f,omitBackground:true,...o})};
+await bild(svg(hinten),R+'drawable-xxxhdpi/icon_hinten.jpg',{type:'jpeg',quality:88,omitBackground:false});await bild(svg(riss),R+'drawable-xxxhdpi/icon_vorn.png');
+await bild(`<div style="width:432px;height:432px;border-radius:96px;corner-shape:superellipse(1.4);overflow:hidden">${svg(hinten+riss,'16 16 76 76')}</div>`,__dirname+'/../download/logo.png');
+// Einfarbige Fassung für „Themensymbole“ ab Android 13
+fs.mkdirSync(R+'drawable',{recursive:true});fs.writeFileSync(R+'drawable/icon_einfarbig.xml',`<?xml version="1.0" encoding="utf-8"?>\n<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108"><path android:fillColor="#000000" android:pathData="${haken}"/></vector>\n`);
+await b.close()})();

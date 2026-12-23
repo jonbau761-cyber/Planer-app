@@ -1,5 +1,7 @@
 # Planer-app
 
+<img src="download/logo.png" width="96" alt="Logo: Marmor mit einem goldenen Riss in Form eines Hakens">
+
 Persönlicher Planer als Android-App: Heute, Woche, Sport (Calisthenics), Ziele, Jahr. Alle Einträge bleiben auf dem Handy.
 
 ## App installieren
@@ -35,5 +37,7 @@ Die App nimmt nur Fassungen an, die mit dem Schlüssel der App unterschrieben un
 ## Aussehen
 
 Gesteine stehen in `planer/steine.py`, eine Funktion je Stein. Nach einer Änderung `python3 planer/steine.py` ausführen (braucht numpy und Pillow). Rissmaterialien und Rissformen stehen in `index.html` bei `RISS` und `FORM_R`. Die Risse selbst werden beim Öffnen gezeichnet.
+
+Das App-Symbol zeichnet `node planer-app/logo.js`.
 
 Schriften: Figtree und Cinzel, SIL Open Font License (siehe `planer-app/fonts`).

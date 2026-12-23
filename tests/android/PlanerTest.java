@@ -49,6 +49,12 @@ public class PlanerTest {
     b.leisten("#2b0d22", "#4d1d3e", true); b.kopieren("Text"); shadowOf(android.os.Looper.getMainLooper()).idle();
     assertEquals(0xff2b0d22, p.getWindow().getStatusBarColor()); assertEquals("Text", ((android.content.ClipboardManager) p.getSystemService(Activity.CLIPBOARD_SERVICE)).getPrimaryClip().getItemAt(0).getText().toString());
   }
+  @Test public void startfarbeUndSymbol() {
+    assertEquals("keine", p.getPreferences(0).getString("grund", "keine")); b.leisten("#1f2429", "#23282d", true); shadowOf(android.os.Looper.getMainLooper()).idle();
+    Planer neu = Robolectric.setupActivity(Planer.class); assertEquals("#1f2429", neu.getPreferences(0).getString("grund", "keine"));
+    android.graphics.drawable.AdaptiveIconDrawable d = (android.graphics.drawable.AdaptiveIconDrawable) neu.getDrawable(neu.getResources().getIdentifier("icon", "mipmap", neu.getPackageName())); assertNotNull(d.getBackground()); assertNotNull(d.getForeground());
+    if (android.os.Build.VERSION.SDK_INT >= 33) assertNotNull(d.getMonochrome());
+  }
   @SuppressWarnings("deprecation") @Test public void linksGehenInDenBrowser() {
     WebViewClient c = shadowOf(p.web).getWebViewClient(); assertTrue(c.shouldOverrideUrlLoading(p.web, "https://claude.ai/new")); assertEquals(Intent.ACTION_VIEW, shadowOf(p).getNextStartedActivity().getAction());
     assertTrue(c.shouldOverrideUrlLoading(p.web, "intent://x")); assertNull(shadowOf(p).getNextStartedActivity()); assertFalse(c.shouldOverrideUrlLoading(p.web, BASIS + "index.html"));

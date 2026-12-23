@@ -44,7 +44,7 @@ public class Planer extends Activity {
         super.onCreate(b);
         nachschub = new Nachschub(getApplicationContext());
         web = new WebView(this);
-        web.setBackgroundColor(Color.parseColor("#121315"));
+        web.setBackgroundColor(Color.parseColor(getPreferences(MODE_PRIVATE).getString("grund", "#dcd9d4"))); // Farbe des zuletzt gewählten Steins, damit beim Start nichts blitzt
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
@@ -149,6 +149,7 @@ public class Planer extends Activity {
         @JavascriptInterface public void leisten(final String oben, final String unten, final boolean dunkel) {
             runOnUiThread(new Runnable() { @Override public void run() {
                 getWindow().setStatusBarColor(Color.parseColor(oben));
+                getPreferences(MODE_PRIVATE).edit().putString("grund", oben).apply();
                 getWindow().setNavigationBarColor(Color.parseColor(unten));
                 getWindow().getDecorView().setSystemUiVisibility(dunkel ? 0 : 0x2000 | 0x10); // dunkle Symbole auf hellen Leisten
             } });

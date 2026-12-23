@@ -52,8 +52,8 @@ public class NachschubTest {
   }
   @Test public void beschaedigteAblage() throws Exception { inhalt = paket(paar, JETZT, 3, "x"); n.hole(); Files.write(n.ablage().toPath(), new byte[]{1, 2, 3}); assertNull(seite(n)); assertEquals("neu", n.hole()); }
   @Test public void echteDateiPasstZurApp() throws Exception {
-    Nachschub m = new Nachschub(RuntimeEnvironment.getApplication()); assertTrue(m.quelle.startsWith("https://raw.githubusercontent.com/")); assertEquals(3, m.version);
-    byte[] d = Files.readAllBytes(Paths.get(System.getProperty("upd"))); Nachschub.Fassung f = m.pruefe(d); assertNotNull("Unterschrift passt zum Zertifikat in der App", f); assertTrue(new String(f.seite, "UTF-8").contains("Mein Planer")); assertTrue(f.mindestens <= m.version);
+    Nachschub m = new Nachschub(RuntimeEnvironment.getApplication()); assertTrue(m.quelle.startsWith("https://raw.githubusercontent.com/")); assertEquals(4, m.version);
+    byte[] d = Files.readAllBytes(Paths.get(System.getProperty("upd"))); Nachschub.Fassung f = m.pruefe(d); assertNotNull("Unterschrift passt zum Zertifikat in der App", f); assertTrue(new String(f.seite, "UTF-8").contains("Mein Planer")); assertTrue(f.mindestens <= m.version); assertEquals("auch 1.2 bekommt neue Seiten", 3, f.mindestens);
     d[d.length - 5] ^= 1; assertNull(m.pruefe(d));
   }
   @Test public void activityZeigtNeueFassung() throws Exception {

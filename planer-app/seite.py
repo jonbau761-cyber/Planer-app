@@ -1,6 +1,8 @@
 """Macht aus ../planer/index.html die Fassung für die App. Bricht ab, wenn eine Stelle nicht genau einmal vorkommt."""
 import base64,os,re,sys
 s=open(sys.argv[1],encoding='utf8').read()
+# Ältere App-Dateien bekommen unter „Version“ einen Hinweis auf die neue
+neuapp=re.search(r'versionName="([^"]+)"',open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'AndroidManifest.xml'),encoding='utf8').read())[1]
 def r(a,b):
     global s
     assert s.count(a)==1,(s.count(a),a[:80]); s=s.replace(a,b)
@@ -25,7 +27,7 @@ r("Am Computer ziehst du sie auf einen Tag.","Tippe eine an, um ihr ein Datum zu
 r("{r:'<claude-share></claude-share>'}","{}")
 # Neue Fassungen: siehe Nachschub.java
 r("function toast(t,undo){","function toast(t,undo,l='Rückgängig'){");r("'<button data-a=\"undo\">Rückgängig</button>'","`<button data-a=\"undo\">${l}</button>`")
-r("+card('bak','Sicherung',","+card('ver','Version',`<p>Version ${esc(APP.version())}, Stand ${new Date(STAND*1000).toLocaleString('de-DE',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})}</p><p class=\"soft\">Neue Versionen lädt die App beim Öffnen von selbst.</p><button class=\"btn\" style=\"align-self:start\" data-a=\"suchen\">Nach Updates suchen</button>`)\n +card('bak','Sicherung',")
+r("+card('bak','Sicherung',","+card('ver','Version',`<p>Version ${esc(APP.version())}, Stand ${new Date(STAND*1000).toLocaleString('de-DE',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})}</p><p class=\"soft\">Neue Versionen lädt die App beim Öffnen von selbst.</p><button class=\"btn\" style=\"align-self:start\" data-a=\"suchen\">Nach Updates suchen</button>${APP.version()==='"+neuapp+"'?'':'<p>Das neue Logo steckt in der App-Datei "+neuapp+". Lade sie einmal und installiere sie über die alte. Deine Einträge bleiben erhalten.</p><a class=\"btn pri\" style=\"align-self:start;text-decoration:none\" href=\"https://github.com/jonbau761-cyber/Planer-app/raw/main/download/mein-planer.apk\">App-Datei laden</a>'}`)\n +card('bak','Sicherung',")
 r("const A={\n","const A={\n suchen(){toast('Suche nach Updates …');APP.suchen()},\n")
 r("else start(window.claude?.hot?.data??{});\n","""else{let ui0=null,frisch=false;try{ui0=JSON.parse(sessionStorage.ui||'null');frisch=!!sessionStorage.neu;sessionStorage.clear()}catch{}start({ui:ui0});setTimeout(()=>{draw();APP.bereit();if(frisch)toast('Dein Planer ist jetzt auf dem neuesten Stand')})}
 let bewegt=false;for(const e of['pointerdown','keydown'])addEventListener(e,()=>bewegt=true,true);
