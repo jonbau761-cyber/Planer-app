@@ -32,8 +32,13 @@ await p.click('[data-k=heut] .set');await w();is('dialogwert',[await p.inputValu
 await p.click('[data-k=heut] .set');await w();await p.click('[data-a=ddel]');await w();is('gelöscht',await p.locator('[data-k=heut] .set').count(),0);await p.click('[data-a=undo]');await w();is('wieder da',await p.locator('[data-k=heut] .set').count(),1);
 // Rekorde
 await ev(()=>{const t=__t,k=t.ix().exl.find(e=>e.name==='Klimmzüge').id;for(let i=1;i<9;i++){const d=t.plus(t.today(),-i*7-9);t.put('l-'+d,{date:d,note:'',sets:[{i:'a'+i,e:k,v:8,g:Math.max(0,20-i*2.5)},{i:'b'+i,e:k,v:5+i%3,g:Math.max(0,22.5-i*2.5)}]})}t.patch('settings',{kg:75})});await w();
-await p.click('[data-a=sp][data-v=rekorde]');await w(250);const card=p.locator('.card:has(h2:text-is("Klimmzüge"))');is('schwerster',(await card.locator('.rec .big').first().textContent()),'+27,5 kg');is('meiste',await card.locator('.rec .big').nth(1).textContent(),'8');
-is('schätzung',await card.locator('.rec .big').nth(2).textContent(),'+45,5 kg'); // (75+20)*(1+8/30)-75=45,33
+await p.click('[data-a=sp][data-v=rekorde]');await w(250);const card=p.locator('.card:has(h2:text-is("Klimmzüge"))');const zeilen=()=>card.locator('.gew tbody tr').evaluateAll(l=>l.map(r=>[...r.cells].slice(0,2).map(c=>c.textContent)));
+is('liste je gewicht',await zeilen(),[['−5 kg','12'],['Ohne Gewicht','8'],['+2,5 kg','8'],['+5 kg','8'],['+7,5 kg','8'],['+10 kg','8'],['+12,5 kg','8'],['+15 kg','8'],['+17,5 kg','8'],['+20 kg','8'],['+22,5 kg','7'],['+27,5 kg','5']]);
+is('datum',await card.locator('.gew tbody tr').nth(9).locator('td').last().textContent(),'Heute');
+is('schätzung ganz unten',await card.locator('.gew tr').last().textContent(),'1 Wiederholunggeschätztes Maximum+45,5 kg'); // (75+20)*(1+8/30)-75=45,33
+is('maximum einzeilig und bündig',await card.locator('tfoot .big').evaluate(e=>[e.getClientRects().length,Math.abs(e.getBoundingClientRect().right-e.closest('table').getBoundingClientRect().right)<2]),[1,true]);await ev(()=>__t.patch('settings',{kg:''}));await w();is('ohne körpergewicht',[await card.locator('tfoot').count(),(await card.textContent()).includes('trag unten dein Körpergewicht ein')],[0,true]);await ev(()=>__t.patch('settings',{kg:75}));await w();
+{const r=p.locator('.card:has(h2:has-text("Support"))');is('nur körpergewicht: große zahl',[await r.locator('.gew').count(),await r.locator('.rec .big').textContent()],[0,'35 s']);
+is('halten mit gewicht',await ev(()=>{const x=(v,g,d)=>({v,g,d,e:'q'});const r=__t.recs({art:'s',gew:true,sets:[x(20,0,'2026-01-01'),x(15,5,'2026-01-02'),x(18,5,'2026-01-03'),x(18,5,'2026-01-04')]});return[r.list.map(y=>[y.g,y.v,y.d]),r.mx]}),[[[0,20,'2026-01-01'],[5,18,'2026-01-03']],null])}
 is('kurve',await card.locator('.pt').count(),11);await card.locator('.pt').nth(3).hover();await w();is('tooltip',await card.locator('.pt').nth(3).locator('.tip').evaluate(e=>getComputedStyle(e).opacity),'1');await p.screenshot({path:T+'/sp-rek.png',fullPage:true});
 is('html escaped',await p.locator('h2 b').count(),0);
 // Übung entfernen, Verlauf behält Namen
