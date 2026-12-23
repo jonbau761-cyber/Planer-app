@@ -14,7 +14,7 @@ r("<script>\n{\n","<script>\nif(!CSS.supports('color','color-mix(in srgb,red,blu
 r("try{localStorage.setItem(LS,JSON.stringify([...base]))}catch{setStat('Dieser Browser lässt kein Speichern zu. Lade unter „Ich“ eine Sicherung herunter.')}","if(!APP.schreiben(JSON.stringify([...base])))setStat('Speichern hat nicht geklappt. Ist der Handyspeicher voll?');")
 r("try{JSON.parse(localStorage.getItem(LS)||'[]').forEach(([k,v])=>base.set(k,v))}catch{}base.forEach","for(const alt of[false,true]){try{JSON.parse(APP.lesen(alt)||'[]').forEach(([k,v])=>base.set(k,v));break}catch{base.clear()}}base.forEach")
 r("setTimeout(()=>flush(id),450)","setTimeout(()=>flush(id),120)")
-r("st.setProperty('--on-acc',`var(--o-${a})`);\n","st.setProperty('--on-acc',`var(--o-${a})`);const bars=[G.bg,innerWidth<760?G.card:G.bg,G.d];if(bars.join()!==barsOld)APP.leisten(...bars),barsOld=bars.join();\n")
+r(" const key=[G.st,"," const bars=[G.bg,G.bg,G.d];if(bars.join()!==barsOld)APP.leisten(...bars),barsOld=bars.join();\n const key=[G.st,")
 r("function paint(){","let barsOld='';function paint(){")
 r("const copy=(t,m)=>navigator.clipboard.writeText(t).then(()=>toast(m),()=>toast('Kopieren hat nicht geklappt. Markiere den Text von Hand.'));","const copy=(t,m)=>{APP.kopieren(t);toast(m)};")
 r("if(dl)try{await dl.save({filename:f,data:backup()})}catch{}else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([backup()],{type:'application/json'}));a.download=f;a.click()}","APP.sichern(f,backup())")
