@@ -60,5 +60,5 @@ public class PlanerTest {
     assertTrue(c.shouldOverrideUrlLoading(p.web, "intent://x")); assertNull(shadowOf(p).getNextStartedActivity()); assertFalse(c.shouldOverrideUrlLoading(p.web, BASIS + "index.html"));
   }
   @Test public void pauseUndEnde() { ((org.robolectric.android.controller.ActivityController<Planer>) Robolectric.buildActivity(Planer.class).setup()).pause().stop().restart().start().resume().pause().stop().destroy(); }
-  @Test public void nurInternet() throws Exception { assertArrayEquals(new String[]{"android.permission.INTERNET"}, p.getPackageManager().getPackageInfo(p.getPackageName(), android.content.pm.PackageManager.GET_PERMISSIONS).requestedPermissions); }
+  @Test public void nurNoetigeRechte() throws Exception { String a = "android.permission."; assertArrayEquals(new String[]{a + "INTERNET", a + "PACKAGE_USAGE_STATS", a + "POST_NOTIFICATIONS", a + "RECEIVE_BOOT_COMPLETED"}, p.getPackageManager().getPackageInfo(p.getPackageName(), android.content.pm.PackageManager.GET_PERMISSIONS).requestedPermissions); }
 }

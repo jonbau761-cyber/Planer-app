@@ -5,9 +5,16 @@ import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.util.AtomicFile;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
@@ -39,6 +46,26 @@ public class Planer extends Activity {
     Nachschub nachschub;
     final java.util.concurrent.atomic.AtomicBoolean sucht = new java.util.concurrent.atomic.AtomicBoolean();
     long gesucht = -1;
+    final java.util.concurrent.atomic.AtomicBoolean zaehlt = new java.util.concurrent.atomic.AtomicBoolean();
+    boolean schwer;
+    volatile String lage = "0,1";
+    /** Wohin die Schwerkraft auf dem Bildschirm zeigt: x nach rechts, y nach unten, 1 = Erdanziehung. Schütteln steckt mit drin. */
+    final SensorEventListener fuehler = new SensorEventListener() {
+        @SuppressWarnings("deprecation")
+        @Override public void onSensorChanged(SensorEvent e) { lage = lage(e.values[0], e.values[1], getWindowManager().getDefaultDisplay().getRotation()); }
+        @Override public void onAccuracyChanged(Sensor s, int g) { }
+    };
+    static String lage(float x, float y, int gedreht) {
+        float a = gedreht == 1 ? -y : gedreht == 2 ? -x : gedreht == 3 ? y : x, b = gedreht == 1 ? x : gedreht == 2 ? -y : gedreht == 3 ? -x : y;
+        return -a / 9.81f + "," + b / 9.81f;
+    }
+    /** Der Sensor läuft nur, solange die Seite Wasser oder Sand zeigt und die App offen ist. */
+    void fuehle(boolean an) {
+        SensorManager m = (SensorManager) getSystemService(SENSOR_SERVICE);
+        m.unregisterListener(fuehler);
+        Sensor s = an ? m.getDefaultSensor(Sensor.TYPE_ACCELEROMETER) : null;
+        if (s != null) m.registerListener(fuehler, s, SensorManager.SENSOR_DELAY_GAME);
+    }
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -126,6 +153,11 @@ public class Planer extends Activity {
         try { o.write(d); a.finishWrite(o); } catch (IOException e) { a.failWrite(o); throw e; }
     }
 
+    static final String MELDEN = "android.permission.POST_NOTIFICATIONS";
+    Uri ich() { return Uri.fromParts("package", getPackageName(), null); }
+    boolean starte(Intent i) { try { startActivity(i); return true; } catch (ActivityNotFoundException | SecurityException e) { return false; } }
+    @Override public void onRequestPermissionsResult(int n, String[] was, int[] wie) { ruf("appDa", "true"); }
+
     File ablage(boolean alt) { return new File(getFilesDir(), alt ? "planer-vorher.json" : "planer.json"); }
 
     /** Was die Seite von Android braucht. Geladen wird nur die eigene Seite aus der App. */
@@ -154,6 +186,37 @@ public class Planer extends Activity {
                 getWindow().getDecorView().setSystemUiVisibility(dunkel ? 0 : 0x2000 | 0x10); // dunkle Symbole auf hellen Leisten
             } });
         }
+        /** Zählt im Hintergrund und ruft dann appNutzung auf. */
+        @JavascriptInterface public void nutzung(final int tage) {
+            if (!zaehlt.compareAndSet(false, true)) return;
+            new Thread(new Runnable() { @Override public void run() {
+                String x = null;
+                try { x = Nutzung.bericht(getApplicationContext(), Math.max(1, Math.min(tage, 15))).toString(); } catch (org.json.JSONException | RuntimeException e) { /* beim nächsten Mal wieder */ }
+                zaehlt.set(false);
+                final String j = x;
+                if (j != null) runOnUiThread(new Runnable() { @Override public void run() { if (!isDestroyed()) ruf("appNutzung", j); } });
+            } }).start();
+        }
+        @JavascriptInterface public void zugriff() {
+            if (!starte(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS, ich())) && !starte(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))) appinfo();
+        }
+        @JavascriptInterface public void appinfo() { starte(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, ich())); }
+        @JavascriptInterface public void ziel(final int minuten, final boolean erinnern) {
+            new Thread(new Runnable() { @Override public void run() { Erinnerung.ziel(getApplicationContext(), minuten, erinnern); } }).start();
+        }
+        @JavascriptInterface public boolean darfMelden() { return Build.VERSION.SDK_INT < 33 || checkSelfPermission(MELDEN) == PackageManager.PERMISSION_GRANTED; }
+        /** Android zeigt die Frage höchstens zweimal. Danach geht es nur noch über die Einstellungen. */
+        @JavascriptInterface public void erlaube(final boolean vonHand) {
+            runOnUiThread(new Runnable() { @Override public void run() {
+                boolean gefragt = getPreferences(MODE_PRIVATE).getBoolean("gefragt", false);
+                if (darfMelden() || gefragt && !vonHand) return;
+                if (gefragt && !shouldShowRequestPermissionRationale(MELDEN)) { starte(new Intent("android.settings.APP_NOTIFICATION_SETTINGS").putExtra("android.provider.extra.APP_PACKAGE", getPackageName())); return; }
+                getPreferences(MODE_PRIVATE).edit().putBoolean("gefragt", true).apply();
+                requestPermissions(new String[]{MELDEN}, 3);
+            } });
+        }
+        @JavascriptInterface public void schwerkraft(final boolean an) { runOnUiThread(new Runnable() { @Override public void run() { schwer = an; fuehle(an); } }); }
+        @JavascriptInterface public String lage() { return lage; }
         @JavascriptInterface public void sichern(final String name, final String json) {
             try { schreib(new File(getCacheDir(), "sicherung.json"), json.getBytes(UTF8)); } catch (IOException e) { return; }
             runOnUiThread(new Runnable() { @Override public void run() {
@@ -190,7 +253,7 @@ public class Planer extends Activity {
         if (neu) { neu = false; ruf("appNeu", "true"); }
         else if (gesucht < 0 || android.os.SystemClock.elapsedRealtime() - gesucht > 5 * 60000) suche(false);
     }
-    @Override protected void onPause() { web.evaluateJavascript("window.appSichern&&appSichern()", null); super.onPause(); web.onPause(); }
-    @Override protected void onResume() { super.onResume(); web.onResume(); }
+    @Override protected void onPause() { web.evaluateJavascript("window.appSichern&&appSichern()", null); super.onPause(); fuehle(false); web.onPause(); }
+    @Override protected void onResume() { super.onResume(); web.onResume(); if (schwer) fuehle(true); ruf("appDa", "true"); }
     @Override protected void onDestroy() { web.destroy(); super.onDestroy(); }
 }

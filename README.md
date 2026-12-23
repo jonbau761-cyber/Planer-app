@@ -2,7 +2,7 @@
 
 <img src="download/logo.png" width="96" alt="Logo: Marmor mit einem goldenen Riss in Form eines Hakens">
 
-Persönlicher Planer als Android-App: Heute, Woche, Sport (Calisthenics), Ziele, Jahr. Alle Einträge bleiben auf dem Handy.
+Persönlicher Planer als Android-App: Heute, Woche, Sport (Calisthenics), Ziele, Jahr. Alle Einträge und die Bildschirmzeit bleiben auf dem Handy.
 
 ## App installieren
 
@@ -27,6 +27,12 @@ Persönlicher Planer als Android-App: Heute, Woche, Sport (Calisthenics), Ziele,
 4. Alles nach `main` hochladen. Die App sieht die neue Fassung beim nächsten Öffnen, spätestens nach etwa fünf Minuten.
 
 Nur wenn sich `planer-app/src`, `res` oder `AndroidManifest.xml` ändern, muss die App-Datei einmal neu installiert werden. Dann `versionCode` erhöhen. Braucht die Seite diese Änderung zwingend, auch `MINDESTENS` in `bauen.sh`.
+
+## Bildschirmzeit, Wasser und Sand
+
+- `Nutzung.java` zählt aus den Nutzungsdaten von Android, wie lange Apps zu sehen waren. Den Zugriff schaltet man einmal in den Einstellungen frei. `Erinnerung.java` meldet sich vor und beim Erreichen des Ziels.
+- Android hebt die Daten nur einige Tage auf. Die Tagessummen merkt sich deshalb der Planer (`sc` in Minuten), die Liste der Apps wird nicht gespeichert.
+- Wasser und Sand sind gerechnete Teilchen (`wasserglas` und `sanduhr` in `index.html`). Sie laufen in eigenen Prozessen und nur, solange sie zu sehen sind. Die Richtung der Schwerkraft kommt vom Lagesensor.
 
 ## Sicherheit
 
